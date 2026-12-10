@@ -33,6 +33,7 @@
 <form class="review" id="review-form" action="#" method="post">
 <label for="book">Which book did you read?</label>
 <select id="book" name="Book" required><option value="">Choose a book</option>
+<option value="Second Chances">Second Chances</option>
 <option value="The Alpha's Brother">The Alpha's Brother</option>
 <option value="Rook">Rook</option>
 <option value="Where the Wild Sky Breaks">Where the Wild Sky Breaks</option>
@@ -63,7 +64,7 @@
 <textarea id="review-copy" rows="8" readonly style="width:100%;font:inherit"></textarea>
 </div>
 <p class="note">Reviews are read by Bridgit before they go up, so yours will appear on the Books page within a few days.</p>
-<script>(function(){var b={"the-alphas-brother":"The Alpha's Brother","rook":"Rook","where-the-wild-sky-breaks":"Where the Wild Sky Breaks","a-wolf-remembers":"A Wolf Remembers","the-cost-of-love":"The Cost of Love","the-great-war":"The Great War","the-pale-strand-collectors-edition":"The Pale Strand: Collector's Edition","even-gods-fall":"Even Gods Fall","blood-lines":"Blood Lines","the-blood-of-three-crowns":"The Blood of Three Crowns"},k=new URLSearchParams(location.search).get("book");if(k&&b[k])document.getElementById("book").value=b[k];})();</script>
+<script>(function(){var b={"second-chances":"Second Chances","the-alphas-brother":"The Alpha's Brother","rook":"Rook","where-the-wild-sky-breaks":"Where the Wild Sky Breaks","a-wolf-remembers":"A Wolf Remembers","the-cost-of-love":"The Cost of Love","the-great-war":"The Great War","the-pale-strand-collectors-edition":"The Pale Strand: Collector's Edition","even-gods-fall":"Even Gods Fall","blood-lines":"Blood Lines","the-blood-of-three-crowns":"The Blood of Three Crowns"},k=new URLSearchParams(location.search).get("book");if(k&&b[k])document.getElementById("book").value=b[k];})();</script>
 <script>(function(){var f=document.getElementById("review-form");f.addEventListener("submit",function(e){e.preventDefault();if(!f.reportValidity())return;
 var g=function(n){var el=f.elements[n];return el?(el.value||"").trim():"";};var st=f.querySelector('input[name="Stars"]:checked');
 var body="Book: "+g("Book")+"\nRating: "+(st?st.value:"")+"\nName: "+g("Name")+"\nFrom: "+(g("Town")||"-")+"\nEmail: "+(g("email")||"-")+"\nPermission to show on website: Yes\n\nReview:\n"+g("Review");
