@@ -3,19 +3,15 @@
  * Add to books.html just before </body>:
  *   <script src="alpha-milo-widget.js" defer></script>
  *
- * Contains NO secrets. The only value here is the public Make webhook URL,
- * which is protected server-side (origin check, validation, rate limits, spend caps).
+ * Rebuilt Dec 18, 2026: Milo now answers from the website's own book info, right in the browser.
+ * No Make, no Anthropic key, no outside service, no cost. Nothing to expire or break.
+ * To teach Milo something new, edit the BOOKS list or the answer() function below.
  * Self-contained: injects its own styles and does not touch existing page scripts.
  */
 (function () {
   "use strict";
 
-  var WEBHOOK_URL = "https://hook.us2.make.com/o9sypn6p11vmcdlhbxfgqsin35ltt7wh";
-  // Public by design. Cloudflare Turnstile SITE key (never put the secret key here).
-  var TURNSTILE_SITE_KEY = "0x4AAAAAAFppjoSBmZVsk7Gy";
-  var MAX_LEN = 500;          // must match server-side validation
-  var TIMEOUT_MS = 60000;     // covers the bot check plus Make's reply (Make times out around 40s)
-  var MIN_GAP_MS = 2000;      // client-side throttle between sends
+  var MAX_LEN = 500;
   var ALLOWED_LINK_HOSTS = [
     "bridgitmckinney.github.io", "payhip.com", "www.amazon.com", "books2read.com"
   ];
@@ -59,6 +55,8 @@
 #milo-send:disabled{opacity:.5;cursor:default}\
 #milo-note{font-size:11px;color:#666;text-align:center;padding:2px 6px 6px;background:#fff}\
 #milo-in{font-size:16px}\
+.milo-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}\
+.milo-chips button{border:1px solid #4a2c6d;background:#fff;color:#4a2c6d;border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}\
 @media (max-width:600px){#milo-btn{right:14px;bottom:14px}#milo-panel{left:0;right:0;top:0;bottom:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border-radius:0}body:has(#milo-panel.open) #milo-btn{display:none}#milo-head button{font-size:15px;padding:6px 4px}#milo-send{padding:0 18px;font-size:16px}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -72,13 +70,13 @@
     '<div id="milo-head"><b>Alpha Milo</b><span><button type="button" id="milo-new">New chat</button><button type="button" id="milo-x" aria-label="Close">Close</button></span></div>' +
     '<div id="milo-log" aria-live="polite"></div>' +
     '<div id="milo-foot"><input id="milo-in" type="text" maxlength="' + MAX_LEN + '" placeholder="Ask about the books..." autocomplete="off"><button id="milo-send" type="button">Send</button></div>' +
-    '<div id="milo-note">AI assistant. Please don\u2019t share passwords or payment details.</div>';
+    '<div id="milo-note">Milo knows the books. For anything else, email bridgitmckinney@yahoo.com</div>';
   document.body.appendChild(btn); document.body.appendChild(panel);
 
   var log = panel.querySelector("#milo-log");
   var input = panel.querySelector("#milo-in");
   var send = panel.querySelector("#milo-send");
-  var busy = false, lastSent = 0;
+  var busy = false;
 
   // Safe rendering: text nodes only; URLs become links only for allowed hosts.
   function renderSafe(el, text) {
@@ -132,81 +130,167 @@
     do { i = Math.floor(Math.random() * GREETINGS.length); } while (i === lastGreet && GREETINGS.length > 1);
     lastGreet = i;
     try { localStorage.setItem("alphaMiloLastGreet", String(i)); } catch (e) {}
-    add("bot", GREETINGS[i]);
+    add("bot", GREETINGS[i]); chips();
   }
 
-  // Cloudflare Turnstile: a fresh one-time token is requested for every message.
-  var tsHolder = document.createElement("div");
-  // If Cloudflare ever needs a click, its checkbox appears in the middle of the screen, not over the chat box.
-  tsHolder.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100000";
-  document.body.appendChild(tsHolder);
-  var tsWidgetId = null;
-  function loadTurnstile() {
-    return new Promise(function (resolve, reject) {
-      if (window.turnstile) return resolve();
-      var s = document.createElement("script");
-      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      s.async = true; s.onload = function () { resolve(); };
-      s.onerror = function () { reject(new Error("turnstile-load")); };
-      document.head.appendChild(s);
-    });
+  // ---------- Milo's brain: answers straight from the website, no outside service, never goes down ----------
+  var S = "https://bridgitmckinney.github.io/";
+  var BOOKS = [
+    { id: "second-chances", t: "Second Chances", g: "wolf funny", free: true,
+      k: /second chance|cassidy|draven|iron fang|silver crest|produce aisle|sweatpants|lycan/,
+      d: "a steamy, funny second-chance werewolf romance. Cassidy Blackwood's wolf finds her mate in the middle of the grocery store, so naturally she pulls his pants down. He's the future Lycan King. Her father promptly promises her to him. Brand new, arriving in stores now." },
+    { id: "the-alphas-brother", t: "The Alpha's Brother", g: "wolf", free: true, direct: true,
+      k: /alpha'?s brother|ryder|arden|kira/,
+      d: "Ryder Kane: prince of the wolves, country superstar, motorcycle, zero interest in a mate. Then his brother is poisoned, his fated mate Arden rips their bond apart in public, and Kira Vane, the singer on his stadium tour, turns out to be his second chance. New release." },
+    { id: "rook", t: "Rook", g: "wolf", free: true, direct: true,
+      k: /\brook\b|damien steel|bloodmoon|chloe/,
+      d: "Damien Steel's first shift fails because the wolf inside him, Rook, is ancient, merciless and has no intention of obeying. Years of brutal training, war and loyalty forge them together. Then Chloe Carter walks in, and she's their mate." },
+    { id: "where-the-wild-sky-breaks", t: "Where the Wild Sky Breaks", g: "western", free: true, direct: true,
+      k: /wild sky|montana|caelon|shiloh|blue sky ranch|1889/,
+      d: "a Montana romance, 1889. Caelon Caldwell comes home to Blue Sky Ranch six years too late, and Shiloh Dutton isn't the girl he left. A complete love story with a well-earned happily-ever-after." },
+    { id: "a-wolf-remembers", t: "A Wolf Remembers", g: "wolf myth series", s: 1,
+      k: /wolf remembers|wulfwyn|typhon|eadric|psyche/,
+      d: "Pale Strand, book one. Wulfwyn starts asking why, and one question unravels a buried history big enough to shake the wolves and the gods themselves." },
+    { id: "the-cost-of-love", t: "The Cost of Love", g: "wolf myth series", s: 2,
+      k: /cost of love/,
+      d: "Pale Strand, book two. The truth comes back, packs fracture, and a war is born from love instead of hatred." },
+    { id: "the-great-war", t: "The Great War", g: "wolf myth series", s: 3, free: true,
+      k: /great war/,
+      d: "Pale Strand, book three. The wolf world is torn in two, and somewhere under a Roman fort, captured wolves are being stripped of their names and memories." },
+    { id: "the-pale-strand-collectors-edition", t: "The Pale Strand: Collector's Edition", g: "wolf myth series",
+      k: /collector|aftermath|hardcover|book four|book 4/,
+      d: "all four Pale Strand books in one hardcover, with art. It's the ONLY place to read book four, The Aftermath." },
+    { id: "even-gods-fall", t: "Even Gods Fall", g: "myth",
+      k: /even gods fall|venus|\bares\b|aphrodite/,
+      d: "a romance of the Greek gods. Venus spent two hundred years blaming Ares for the worst thing ever done to her. She was wrong. Now love and war have to stand on the same side." },
+    { id: "blood-lines", t: "Blood Lines", g: "myth funny", free: true, direct: true,
+      k: /blood ?lines|phobos|deimos|twins/,
+      d: "a dark comedy of the Greek gods, and this month's Book of the Month. Venus and Ares have twin boys, Panic and Terror, and Olympus becomes a daycare for two tiny disasters. Glitter brings the God of War to his knees. I relate." },
+    { id: "the-blood-of-three-crowns", t: "The Blood of Three Crowns", g: "dragon", free: true, direct: true,
+      k: /three crowns|vuk|elara|dragon|vampire/,
+      d: "wolves, dragons and vampires. Vuk carries wolf AND dragon blood and has been hunted his whole life, until he lands bleeding in wolf territory at Elara's feet. A prophecy says their love will change every realm." }
+  ];
+  function link(b) { return S + "books.html#" + b.id; }
+  function bookAnswer(b) {
+    var r = b.t + " is " + b.d + "\n\nEverything about it is here: " + link(b);
+    r += b.free ? "\nRead the first chapters free: " + S + "read.html?book=" + b.id : "";
+    return r;
   }
-  function getToken() {
-    return loadTurnstile().then(function () {
-      return new Promise(function (resolve, reject) {
-        var done = false;
-        var timer = setTimeout(function () { if (!done) { done = true; reject(new Error("turnstile-timeout")); } }, 45000);
-        function ok(t) { if (!done) { done = true; clearTimeout(timer); resolve(t); } }
-        function bad() { if (!done) { done = true; clearTimeout(timer); reject(new Error("turnstile-failed")); } }
-        // A brand-new widget for every message, so each one gets its own fresh callbacks and token.
-        try {
-          if (tsWidgetId !== null) { try { turnstile.remove(tsWidgetId); } catch (e) {} tsWidgetId = null; }
-          tsHolder.textContent = "";
-          tsWidgetId = turnstile.render(tsHolder, {
-            sitekey: TURNSTILE_SITE_KEY, appearance: "interaction-only",
-            callback: ok, "error-callback": bad, "expired-callback": bad
-          });
-        } catch (e) { bad(); }
-      });
-    });
+  function buyAnswer(b) {
+    if (b.id === "second-chances") return "Second Chances is arriving in stores right now. Keep an eye on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
+    if (b.id === "the-pale-strand-collectors-edition") return "The Collector's Edition is a hardcover. The buy button is on its page: " + link(b) + "\nReader list members can email Bridgit for 5% off it.";
+    return "Every buy button for " + b.t + " is on its page: " + link(b) + (b.direct ? "\nYou can buy the ebook straight from Bridgit there, and it lands in your inbox instantly. Reader list members save 5%." : "") + "\nTo compare every store and price: " + S + "stores.html";
+  }
+  function list(arr) { return arr.map(function (b) { return "\u2022 " + b.t + ": " + link(b); }).join("\n"); }
+  function byGenre(g) { return BOOKS.filter(function (b) { return b.g.indexOf(g) !== -1; }); }
+  function has(t, re) { return re.test(t); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var FALLBACK = [
+    "I'll be honest, that one went straight over my ears. ",
+    "The Moon Goddess didn't put that in my training manual. ",
+    "Fourteen offspring and I still don't know everything. That one stumped me. "
+  ];
+  var MENU = "Here's what I'm good at:\n\u2022 recommending a book (try \"werewolf\", \"Greek gods\", \"something funny\" or \"western\")\n\u2022 any book by name, or a character like Ryder or Rook\n\u2022 where to buy, discounts, and reading free chapters\n\u2022 the Book of the Month and the reader list\n\u2022 Ryder's, Kira's and Damien's songs\n\nAnything else, Bridgit reads every email: bridgitmckinney@yahoo.com";
+
+  function answer(raw) {
+    var t = " " + raw.toLowerCase().replace(/[\u2018\u2019]/g, "'") + " ";
+    var book = null;
+    for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].k.test(t)) { book = BOOKS[i]; break; }
+    var buy = /\b(buy|purchase|price|cost|how much|order|kindle|paperback|ebook|e-book|amazon|where (can|do) i (get|find))\b/;
+    var free = /\b(free|sample|preview|first chapter|chapters|read online|excerpt)\b/;
+    var music = /\b(song|songs|music|sing|singer|sings|album|listen|spotify|duet|track|country star|where we land|quiet little moments|empty place|outlaw born|born for the road|bad boy|raise a little hell|night you walked in|damien mcbride)\b/;
+
+    if (has(t, /^\s*(hi|hello|hey|howdy|hiya|yo|good (morning|afternoon|evening))\b/) && t.length < 25)
+      return pick(["Hello! You've caught me between diaper changes. What kind of book are you in the mood for?", "Hey there. I'm all yours, until the Moon Goddess calls. What can I find you?"]);
+    if (has(t, /\b(thank|thanks|thx|ty)\b/) && t.length < 40)
+      return pick(["You're welcome! Finally, someone appreciates me.", "Anytime. Tell your friends Milo was helpful. Tell the Moon Goddess I deserve a raise."]);
+    if (has(t, /\b(bye|goodbye|see ya|later|goodnight|good night)\b/) && t.length < 30)
+      return "Goodbye! Go read something devastating. I'll be right here. I literally can't leave.";
+
+    if (has(t, music)) {
+      if (has(t, /damien/)) return "Damien McBride sings Outlaw Born, Born for the Road, Raise a Little Hell and The Night You Walked In, plus Bad Boy with Ryder Kane. Hit play on any page of the site, the music player is at the bottom.\nVideos are on YouTube: https://www.youtube.com/@bridgitmckinney";
+      return "Ryder Kane and Kira Vane sing Where We Land, their duet from The Alpha's Brother: " + S + "books.html#where-we-land\nKira's The Quiet Little Moments and Ryder's Empty Place Beside Me (from Rook) are there too, and Damien McBride has a few outlaw songs of his own. The player at the bottom of every page plays them all.\nMusic videos: https://www.youtube.com/@bridgitmckinney";
+    }
+    if (has(t, /\b(book of the month|botm|this month|featured)\b/))
+      return "December's Book of the Month is Blood Lines, the dark comedy of the Greek gods. Reader list members get the ebook 10% off.\nDetails: " + S + "month.html";
+    if (has(t, /\b(discount|coupon|code|sale|deal|promo|cheaper|save|savings|percent|%)\b/))
+      return "Join the free reader list and you get 5% off every book, every time, plus a bigger discount on the Book of the Month (Blood Lines is 10% off this December). Your code comes in your welcome email: " + S + "join.html";
+    if (has(t, /\b(unsubscribe|opt out|leave the list|stop (the )?emails?)\b/))
+      return "Sad to see you go, but it's one tap: hit Unsubscribe at the bottom of any of Bridgit's emails. Or email bridgitmckinney@yahoo.com and she'll remove you herself.\nMore: " + S + "join.html";
+    if (has(t, /\b(newsletter|reader list|mailing list|subscribe|sign ?up|join|email list)\b/))
+      return "Smart move. The reader list is free: 5% off every book, the Book of the Month discount, and an email when a new book drops. No spam, never shared.\nJoin here: " + S + "join.html";
+
+    if (book) {
+      if (has(t, free)) return book.free ? "Read the first chapters of " + book.t + " free, no sign-up: " + S + "read.html?book=" + book.id : book.t + "'s free chapters aren't on the site yet. Until they are, there's a free sample on its store page: " + link(book);
+      if (has(t, buy)) return buyAnswer(book);
+      if (has(t, /\b(order|series|first|next|after|before)\b/) && book.s) return "The Pale Strand goes in order: A Wolf Remembers, The Cost of Love, The Great War, then The Aftermath, which is only in the Collector's Edition.\n" + list(byGenre("series"));
+      return bookAnswer(book);
+    }
+
+    if (has(t, /\b(pale strand|series|trilogy|read in order|reading order)\b/))
+      return "The Pale Strand, in order:\n" + list(byGenre("series")) + "\nBook four, The Aftermath, only lives in the Collector's Edition.\nEven Gods Fall and Blood Lines are companions, and either can be read first.";
+    if (has(t, buy))
+      return "Every book, every store, every price in one chart: " + S + "stores.html\nSeveral ebooks can be bought straight from Bridgit (they hit your inbox instantly), and reader list members save 5%.";
+    if (has(t, free))
+      return "The first chapters of every book are free right here, no account needed: " + S + "read.html";
+    if (has(t, /\b(review|rate|rating)\b/))
+      return "Bridgit would love that. Leave a review here: " + S + "review.html\n(I'd leave one myself, but the Moon Goddess says it's a conflict of interest.)";
+    if (has(t, /\b(youtube|video|videos|tiktok|facebook|social)\b/))
+      return "Songs, story Shorts and music videos are on YouTube: https://www.youtube.com/@bridgitmckinney";
+    if (has(t, /\b(contact|email|e-mail|reach|message|talk to)\b/) && has(t, /\b(bridgit|author|her|you|someone|human)\b/))
+      return "Bridgit reads every email herself: bridgitmckinney@yahoo.com\nOr use the Contact page: " + S + "contact.html";
+    if (has(t, /\b(who is bridgit|about bridgit|the author|who wrote|who writes|bridgit)\b/))
+      return "Bridgit McKinney writes paranormal romance, dark fantasy and mythology from the hills of Appalachian Ohio: wolves, gods and love stories that leave scars. More about her: " + S + "about.html";
+    if (has(t, /\b(who are you|what are you|your name|milo|your wife|your kids|offspring|moon goddess|are you (an? )?(ai|bot|robot|real))\b/))
+      return pick(["I'm Alpha Milo: Alpha, husband, father of fourteen across three litters, and the Moon Goddess's most underpaid employee. I'm a simple website assistant, so I know Bridgit's books inside and out. Ask me anything about them.", "Alpha Milo, at your service. Technically at the Moon Goddess's service, but she doesn't read the chat. I'm a website assistant who knows every one of Bridgit's books. What are you in the mood for?"]);
+
+    if (has(t, /\b(funny|comedy|laugh|humou?r|light|fun)\b/))
+      return "Funny it is:\n" + list(byGenre("funny")) + "\nBlood Lines is twin baby gods wrecking Olympus. Second Chances opens with a public pants incident. Both are excellent.";
+    if (has(t, /\b(western|cowboy|ranch|historical|no (wolves|werewolves|shifters|paranormal))\b/))
+      return "For no wolves, no gods, just a rancher and the man who came back too late, try Where the Wild Sky Breaks: " + S + "books.html#where-the-wild-sky-breaks";
+    if (has(t, /\b(greek|god|gods|goddess|myth|mythology|olympus|zeus)\b/))
+      return "Greek gods behaving badly:\n" + list(byGenre("myth").filter(function (b) { return b.g.indexOf("series") === -1; })) + "\nEven Gods Fall is the romance, and Blood Lines is the comedy with their twins. The Pale Strand books mix gods AND wolves too.";
+    if (has(t, /\b(dragon|dragons|vampire|vampires|fantasy|prophecy)\b/))
+      return bookAnswer(BOOKS[10]);
+    if (has(t, /\b(wolf|wolves|werewolf|werewolves|shifter|alpha|mate|mates|pack|lycan|paranormal|romance)\b/))
+      return "Werewolves are kind of my whole thing.\n\u2022 Steamy and funny: Second Chances: " + link(BOOKS[0]) + "\n\u2022 Country star and a broken bond: The Alpha's Brother: " + link(BOOKS[1]) + "\n\u2022 Dark, with a wolf who won't kneel: Rook: " + link(BOOKS[2]) + "\n\u2022 Epic, with gods and an ancient war: the Pale Strand, starting with A Wolf Remembers: " + link(BOOKS[4]);
+    if (has(t, /\b(recommend|suggest|start|begin|which book|what book|what should|good book|best|new|newest|latest|read next)\b/))
+      return "Newest first: Second Chances (funny, steamy werewolves) and The Alpha's Brother (a wolf prince turned country star). For a laugh, try Blood Lines, which is this month's pick. Tell me what you like (wolves, gods, dragons, cowboys, funny or dark) and I'll narrow it down.\nAll the books: " + S + "books.html";
+    if (has(t, /\b(audiobook|audio book|audible)\b/))
+      return "For audiobooks, ask Bridgit directly: bridgitmckinney@yahoo.com\nEvery ebook, paperback and hardcover is listed here: " + S + "stores.html";
+    if (has(t, /\b(spicy|steamy|smut|spice|heat level)\b/))
+      return "If you want steam, Second Chances is the one: " + link(BOOKS[0]);
+
+    return pick(FALLBACK) + MENU;
   }
 
-  async function sendMsg() {
+  function sendMsg() {
     var text = input.value.trim();
     if (!text || busy) return;
-    if (Date.now() - lastSent < MIN_GAP_MS) return;
-    if (WEBHOOK_URL.indexOf("PASTE_") === 0) { add("bot", "Alpha Milo isn\u2019t connected yet."); return; }
-    busy = true; send.disabled = true; lastSent = Date.now();
-    input.value = ""; add("user", text);
+    busy = true; send.disabled = true;
+    input.value = ""; add("user", text.slice(0, MAX_LEN));
     var typing = add("bot", "\u2026");
-    var ctl = new AbortController();
-    var timer = setTimeout(function () { ctl.abort(); }, TIMEOUT_MS);
-    try {
-      var token = await getToken();
-      // text/plain keeps this a CORS "simple request" (no preflight), which Make webhooks need.
-      var res = await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify({
-          sessionId: getSession(), message: text.slice(0, MAX_LEN),
-          page: location.pathname, ts: Date.now(), turnstileToken: token
-        }),
-        signal: ctl.signal, credentials: "omit", referrerPolicy: "origin"
-      });
-      var data = await res.json().catch(function () { return null; });
+    setTimeout(function () {
       typing.remove();
-      if (res.status === 429) add("bot", (data && data.reply) || "I\u2019m getting a lot of questions right now. Please try again in a few minutes.");
-      else if (!res.ok || !data || typeof data.reply !== "string") add("bot", "Sorry, I hit a snag. Please try again, or use the Contact page.");
-      else add("bot", data.reply.slice(0, 2000));
-    } catch (e) {
-      typing.remove();
-      var m = e && e.message || "";
-      add("bot", e && e.name === "AbortError" ? "That took too long. Please try again."
-        : m.indexOf("turnstile") === 0 ? "I couldn\u2019t verify your browser. Please refresh the page and try again."
-        : "I can\u2019t reach my brain right now. Please try again shortly.");
-    } finally {
-      clearTimeout(timer); busy = false; send.disabled = false; input.focus();
-    }
+      var r;
+      try { r = answer(text.slice(0, MAX_LEN)); } catch (e) { r = MENU; }
+      add("bot", r);
+      if (window.bmStats) try { window.bmStats.send("milo/question", "Milo answered a question", true); } catch (e) {}
+      busy = false; send.disabled = false; input.focus();
+    }, 500 + Math.random() * 400);
+  }
+
+  // Quick buttons under the greeting.
+  var CHIPS = ["Recommend a book", "Book of the Month", "Get a discount", "Read free chapters", "The music"];
+  function chips() {
+    var w = document.createElement("div"); w.className = "milo-chips";
+    CHIPS.forEach(function (c) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = c;
+      b.addEventListener("click", function () { if (busy) return; input.value = c; w.remove(); sendMsg(); });
+      w.appendChild(b);
+    });
+    log.appendChild(w); log.scrollTop = log.scrollHeight;
   }
 
   btn.addEventListener("click", function () {
