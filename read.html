@@ -79,25 +79,25 @@
 <script>
 var BOOKS = [
   {id:"second-chances", ready:1, title:"Second Chances", sub:"A second-chance werewolf romance. New release.", apple:"https://books.apple.com/us/book/second-chances/id6845750038",
-   buy:[["Buy on Apple Books","https://books.apple.com/us/book/second-chances/id6845750038"],["Other stores","https://books2read.com/u/7kMwpL",1]]},
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/second-chances/id6845750038"],["Other stores","https://books2read.com/u/7kMwpL",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/second-chances/61209757/"]]},
   {id:"the-alphas-brother", ready:1, title:"The Alpha’s Brother", sub:"A werewolf romance. New release.", apple:"https://books.apple.com/us/book/the-alphas-brother/id6819500360",
-   buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-alphas-brother/id6819500360"],["Other stores","https://books2read.com/u/476RAL",1]]},
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-alphas-brother/id6819500360"],["Other stores","https://books2read.com/u/476RAL",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/the-alphas-brother_bridgit-mckinney/60623533/"]]},
   {id:"rook", ready:1, title:"Rook", sub:"A werewolf novel.", apple:"https://books.apple.com/us/book/rook/id6809112728",
-   buy:[["Buy on Apple Books","https://books.apple.com/us/book/rook/id6809112728"],["Other stores","https://books2read.com/u/m2OAE1",1]]},
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/rook/id6809112728"],["Other stores","https://books2read.com/u/m2OAE1",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/rook_bridgit-mckinney/60467904/"]]},
   {id:"where-the-wild-sky-breaks", ready:1, title:"Where the Wild Sky Breaks", sub:"A Montana romance.", apple:"https://books.apple.com/us/book/where-the-wild-sky-breaks/id6815926560",
-   buy:[["Buy on Apple Books","https://books.apple.com/us/book/where-the-wild-sky-breaks/id6815926560"],["Other stores","https://books2read.com/u/brDvvZ",1]]},
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/where-the-wild-sky-breaks/id6815926560"],["Other stores","https://books2read.com/u/brDvvZ",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/where-the-wild-sky-breaks_bridgit-mckinney/60766668/"]]},
   {id:"a-wolf-remembers", title:"A Wolf Remembers", sub:"Pale Strand, book one.", apple:"https://books.apple.com/us/book/a-wolf-remembers/id6761066350",
    buy:[["Buy on Apple Books","https://books.apple.com/us/book/a-wolf-remembers/id6761066350"],["Other stores","https://books2read.com/u/3yAYWn",1]]},
   {id:"the-cost-of-love", title:"The Cost of Love", sub:"Pale Strand, book two.", apple:"https://books2read.com/u/b6N1V6?store=apple&format=EBOOK",
-   buy:[["Buy on Apple Books","https://books2read.com/u/b6N1V6?store=apple&format=EBOOK"],["Other stores","https://books2read.com/u/b6N1V6",1]]},
+   buy:[["Buy on Apple Books","https://books2read.com/u/b6N1V6?store=apple&format=EBOOK"],["Other stores","https://books2read.com/u/b6N1V6",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/the-cost-of-love-pale-strand-trilogy_bridgit-mckinney/58680890/"]]},
   {id:"the-great-war", ready:1, title:"The Great War", sub:"Pale Strand, book three.", apple:"https://books2read.com/u/38oY1O?store=apple&format=EBOOK",
-   buy:[["Buy on Apple Books","https://books2read.com/u/38oY1O?store=apple&format=EBOOK"],["Other stores","https://books2read.com/u/38oY1O",1]]},
+   buy:[["Buy on Apple Books","https://books2read.com/u/38oY1O?store=apple&format=EBOOK"],["Other stores","https://books2read.com/u/38oY1O",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/the-great-war-pale-strand-trilogy_bridgit-mckinney/60590467/"]]},
   {id:"even-gods-fall", title:"Even Gods Fall", sub:"A romance of the Greek gods.", apple:"",
    buy:[["See the book","books.html#even-gods-fall"]]},
   {id:"blood-lines", ready:1, title:"Blood Lines", sub:"A dark comedy of the Greek gods.", apple:"",
    buy:[["Buy the ebook direct from me","https://payhip.com/b/dxE5H"]]},
   {id:"the-blood-of-three-crowns", ready:1, title:"The Blood of Three Crowns", sub:"A paranormal romance.", apple:"https://books.apple.com/us/book/the-blood-of-three-crowns/id6815959802",
-   buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-blood-of-three-crowns/id6815959802"],["Other stores","https://books2read.com/u/bOQoMK",1]]}
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-blood-of-three-crowns/id6815959802"],["Other stores","https://books2read.com/u/bOQoMK",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/the-blood-of-three-crowns/60599719/"]]}
 ];
 (function(){
   var id = new URLSearchParams(location.search).get("book");
@@ -143,7 +143,7 @@ var BOOKS = [
     a.className = "button" + (x[2] ? " alt" : "");
     a.href = x[1];
     a.textContent = x[0];
-    if (x[0].indexOf("Apple Books") > -1) { a.className += " amazon"; var s = document.createElement("span"); s.className = "btn-sub"; s.textContent = "Ebook"; a.appendChild(s); }
+    var sub = x[0].indexOf("Apple Books") > -1 ? "Ebook" : x[0].indexOf("ThriftBooks") > -1 ? "Paperback" : ""; if (sub) { a.className += " amazon"; var s = document.createElement("span"); s.className = "btn-sub"; s.textContent = sub; a.appendChild(s); }
     buy.appendChild(a);
   });
 })();
