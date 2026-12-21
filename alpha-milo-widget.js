@@ -177,7 +177,7 @@
     return r;
   }
   function buyAnswer(b) {
-    if (b.id === "second-chances") return "Second Chances is out now on Apple Books. The buy button is on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
+    if (b.id === "second-chances") return "Second Chances is out now on Apple Books and other stores. The buy buttons is on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
     if (b.id === "the-pale-strand-collectors-edition") return "The Collector's Edition is a hardcover. The buy button is on its page: " + link(b) + "\nReader list members can email Bridgit for 5% off it.";
     return "Every buy button for " + b.t + " is on its page: " + link(b) + (b.direct ? "\nYou can buy the ebook straight from Bridgit there, and it lands in your inbox instantly. Reader list members save 5%." : "") + "\nTo compare every store and price: " + S + "stores.html";
   }
