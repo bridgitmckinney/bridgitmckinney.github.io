@@ -13,7 +13,7 @@
 
   var MAX_LEN = 500;
   var ALLOWED_LINK_HOSTS = [
-    "bridgitmckinney.github.io", "payhip.com", "books.apple.com", "www.amazon.com", "www.barnesandnoble.com", "www.thriftbooks.com", "books2read.com"
+    "bridgitmckinney.github.io", "payhip.com", "books.apple.com", "www.barnesandnoble.com", "www.thriftbooks.com", "books2read.com"
   ];
   var KEY = "alphaMiloSession";
 
