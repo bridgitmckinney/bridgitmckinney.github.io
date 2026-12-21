@@ -15,7 +15,7 @@
   // Store-button clicks anywhere on the site.
   document.addEventListener("click", function(e){
     var a = e.target.closest && e.target.closest("a");
-    if (!a || !/apple\.com|thriftbooks\.com|books2read\.com|payhip\.com/.test(a.href)) return;
+    if (!a || !/apple\.com|barnesandnoble\.com|thriftbooks\.com|books2read\.com|payhip\.com/.test(a.href)) return;
     var book = a.getAttribute("data-book") || document.body.getAttribute("data-book");
     if (!book) {
       var row = a.closest("tr"), sec = a.closest("section.book");
