@@ -13,7 +13,7 @@
 
   var MAX_LEN = 500;
   var ALLOWED_LINK_HOSTS = [
-    "bridgitmckinney.github.io", "payhip.com", "www.amazon.com", "books2read.com"
+    "bridgitmckinney.github.io", "payhip.com", "books.apple.com", "books2read.com"
   ];
   var KEY = "alphaMiloSession";
 
@@ -138,7 +138,7 @@
   var BOOKS = [
     { id: "second-chances", t: "Second Chances", g: "wolf funny", free: true,
       k: /second chance|cassidy|draven|iron fang|silver crest|produce aisle|sweatpants|lycan/,
-      d: "a steamy, funny second-chance werewolf romance. Cassidy Blackwood's wolf finds her mate in the middle of the grocery store, so naturally she pulls his pants down. He's the future Lycan King. Her father promptly promises her to him. Brand new, arriving in stores now." },
+      d: "a steamy, funny second-chance werewolf romance. Cassidy Blackwood's wolf finds her mate in the middle of the grocery store, so naturally she pulls his pants down. He's the future Lycan King. Her father promptly promises her to him. Brand new, out now on Apple Books." },
     { id: "the-alphas-brother", t: "The Alpha's Brother", g: "wolf", free: true, direct: true,
       k: /alpha'?s brother|ryder|arden|kira/,
       d: "Ryder Kane: prince of the wolves, country superstar, motorcycle, zero interest in a mate. Then his brother is poisoned, his fated mate Arden rips their bond apart in public, and Kira Vane, the singer on his stadium tour, turns out to be his second chance. New release." },
@@ -177,7 +177,7 @@
     return r;
   }
   function buyAnswer(b) {
-    if (b.id === "second-chances") return "Second Chances is arriving in stores right now. Keep an eye on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
+    if (b.id === "second-chances") return "Second Chances is out now on Apple Books. The buy button is on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
     if (b.id === "the-pale-strand-collectors-edition") return "The Collector's Edition is a hardcover. The buy button is on its page: " + link(b) + "\nReader list members can email Bridgit for 5% off it.";
     return "Every buy button for " + b.t + " is on its page: " + link(b) + (b.direct ? "\nYou can buy the ebook straight from Bridgit there, and it lands in your inbox instantly. Reader list members save 5%." : "") + "\nTo compare every store and price: " + S + "stores.html";
   }

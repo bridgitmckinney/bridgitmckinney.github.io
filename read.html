@@ -36,7 +36,7 @@
 <section id="picker">
 <h2>Pick a book and start reading</h2>
 <p>The first two chapters of every book, free, right here. No account, no download, no sign-up.</p>
-<div class="wip"><b>A work in progress.</b> Our I.T. team is working to make all selections available as soon as possible. The free chapters are being added one book at a time, so a few titles aren&rsquo;t here yet. Books marked <b>Read free now</b> are ready to read on this page. The rest are marked <b>Coming soon</b>, and until they arrive you can read their free sample on Amazon. Nothing is broken; more books are on the way.</div>
+<div class="wip"><b>A work in progress.</b> Our I.T. team is working to make all selections available as soon as possible. The free chapters are being added one book at a time, so a few titles aren&rsquo;t here yet. Books marked <b>Read free now</b> are ready to read on this page. The rest are marked <b>Coming soon</b>, and until they arrive you can read their free sample at the store. Nothing is broken; more books are on the way.</div>
 <div class="shelf" id="shelf"></div>
 </section>
 
@@ -46,8 +46,8 @@
 <p class="status" id="r-sub"></p>
 <article id="r-text" class="chapters" hidden></article>
 <div id="r-soon" class="soon" hidden>
-<p><b>Coming soon.</b> Our I.T. team is working to make all selections available as soon as possible, and this one isn&rsquo;t up yet. Nothing is broken; it&rsquo;s a work in progress. Until it&rsquo;s here, you can read the opening chapters free on Amazon.</p>
-<a class="button free" id="r-amazon" href="#" target="_blank" rel="noopener">Read the free sample on Amazon</a>
+<p><b>Coming soon.</b> Our I.T. team is working to make all selections available as soon as possible, and this one isn&rsquo;t up yet. Nothing is broken; it&rsquo;s a work in progress. Until it&rsquo;s here, you can read a free sample at the store.</p>
+<a class="button free" id="r-apple" href="#" target="_blank" rel="noopener">Read the free sample on Apple Books</a>
 </div>
 <div class="keep-reading">
 <h3>Want to know what happens next?</h3>
@@ -78,26 +78,26 @@
 </footer>
 <script>
 var BOOKS = [
-  {id:"second-chances", ready:1, title:"Second Chances", sub:"A second-chance werewolf romance. New release.", asin:"",
-   buy:[["See the book","books.html#second-chances"]]},
-  {id:"the-alphas-brother", ready:1, title:"The Alpha’s Brother", sub:"A werewolf romance. New release.", asin:"B0HM1YNSRT",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0HM1YNSRT"],["Other stores","https://books2read.com/u/476RAL",1]]},
-  {id:"rook", ready:1, title:"Rook", sub:"A werewolf novel.", asin:"B0HHYPQS2L",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0HHYPQS2L"],["Other stores","https://books2read.com/u/m2OAE1",1]]},
-  {id:"where-the-wild-sky-breaks", ready:1, title:"Where the Wild Sky Breaks", sub:"A Montana romance.", asin:"B0HKDZYYF1",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0HKDZYYF1"],["Other stores","https://books2read.com/u/brDvvZ",1]]},
-  {id:"a-wolf-remembers", title:"A Wolf Remembers", sub:"Pale Strand, book one.", asin:"B0GSSL2D41",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0GSSL2D41"],["Other stores","https://books2read.com/u/3yAYWn",1]]},
-  {id:"the-cost-of-love", title:"The Cost of Love", sub:"Pale Strand, book two.", asin:"B0GSX6VSMZ",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0GSX6VSMZ"],["Other stores","https://books2read.com/u/b6N1V6",1]]},
-  {id:"the-great-war", ready:1, title:"The Great War", sub:"Pale Strand, book three.", asin:"B0H1SWW72V",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0H1SWW72V"],["Other stores","https://books2read.com/u/38oY1O",1]]},
-  {id:"even-gods-fall", title:"Even Gods Fall", sub:"A romance of the Greek gods.", asin:"B0HJ1QDM15",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0HJ1QDM15"]]},
-  {id:"blood-lines", ready:1, title:"Blood Lines", sub:"A dark comedy of the Greek gods.", asin:"B0HN9FWL72",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0HN9FWL72"]]},
-  {id:"the-blood-of-three-crowns", ready:1, title:"The Blood of Three Crowns", sub:"A paranormal romance.", asin:"B0HKGG7C2T",
-   buy:[["Buy on Amazon","https://www.amazon.com/dp/B0HKGG7C2T"],["Other stores","https://books2read.com/u/bOQoMK",1]]}
+  {id:"second-chances", ready:1, title:"Second Chances", sub:"A second-chance werewolf romance. New release.", apple:"https://books.apple.com/us/book/second-chances/id6845750038",
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/second-chances/id6845750038"]]},
+  {id:"the-alphas-brother", ready:1, title:"The Alpha’s Brother", sub:"A werewolf romance. New release.", apple:"https://books.apple.com/us/book/the-alphas-brother/id6819500360",
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-alphas-brother/id6819500360"],["Other stores","https://books2read.com/u/476RAL",1]]},
+  {id:"rook", ready:1, title:"Rook", sub:"A werewolf novel.", apple:"https://books.apple.com/us/book/rook/id6809112728",
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/rook/id6809112728"],["Other stores","https://books2read.com/u/m2OAE1",1]]},
+  {id:"where-the-wild-sky-breaks", ready:1, title:"Where the Wild Sky Breaks", sub:"A Montana romance.", apple:"https://books.apple.com/us/book/where-the-wild-sky-breaks/id6815926560",
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/where-the-wild-sky-breaks/id6815926560"],["Other stores","https://books2read.com/u/brDvvZ",1]]},
+  {id:"a-wolf-remembers", title:"A Wolf Remembers", sub:"Pale Strand, book one.", apple:"https://books.apple.com/us/book/a-wolf-remembers/id6761066350",
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/a-wolf-remembers/id6761066350"],["Other stores","https://books2read.com/u/3yAYWn",1]]},
+  {id:"the-cost-of-love", title:"The Cost of Love", sub:"Pale Strand, book two.", apple:"https://books2read.com/u/b6N1V6?store=apple&format=EBOOK",
+   buy:[["Buy on Apple Books","https://books2read.com/u/b6N1V6?store=apple&format=EBOOK"],["Other stores","https://books2read.com/u/b6N1V6",1]]},
+  {id:"the-great-war", ready:1, title:"The Great War", sub:"Pale Strand, book three.", apple:"https://books2read.com/u/38oY1O?store=apple&format=EBOOK",
+   buy:[["Buy on Apple Books","https://books2read.com/u/38oY1O?store=apple&format=EBOOK"],["Other stores","https://books2read.com/u/38oY1O",1]]},
+  {id:"even-gods-fall", title:"Even Gods Fall", sub:"A romance of the Greek gods.", apple:"",
+   buy:[["See the book","books.html#even-gods-fall"]]},
+  {id:"blood-lines", ready:1, title:"Blood Lines", sub:"A dark comedy of the Greek gods.", apple:"",
+   buy:[["Buy the ebook direct from me","https://payhip.com/b/dxE5H"]]},
+  {id:"the-blood-of-three-crowns", ready:1, title:"The Blood of Three Crowns", sub:"A paranormal romance.", apple:"https://books.apple.com/us/book/the-blood-of-three-crowns/id6815959802",
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-blood-of-three-crowns/id6815959802"],["Other stores","https://books2read.com/u/bOQoMK",1]]}
 ];
 (function(){
   var id = new URLSearchParams(location.search).get("book");
@@ -132,7 +132,7 @@ var BOOKS = [
   document.title = book.title + " | Read Free | Bridgit McKinney";
   document.getElementById("r-title").textContent = book.title;
   document.getElementById("r-sub").textContent = book.sub + (book.ready ? " The first two chapters, free." : "");
-  document.getElementById("r-amazon").href = "https://www.amazon.com/dp/" + book.asin;
+  var ra = document.getElementById("r-apple"); if (book.apple) ra.href = book.apple; else ra.hidden = true;
   fetch("chapters/" + book.id + ".html?v=" + Date.now().toString(36))
     .then(function(r){ if (!r.ok) throw 0; return r.text(); })
     .then(function(html){ var t = document.getElementById("r-text"); t.innerHTML = html; t.hidden = false; setTimeout(watchEnd, 1500); })
@@ -143,7 +143,7 @@ var BOOKS = [
     a.className = "button" + (x[2] ? " alt" : "");
     a.href = x[1];
     a.textContent = x[0];
-    if (x[1].indexOf("amazon.com") > -1) { a.className += " amazon"; var s = document.createElement("span"); s.className = "btn-sub"; s.textContent = "Kindle or paperback"; a.appendChild(s); }
+    if (x[0].indexOf("Apple Books") > -1) { a.className += " amazon"; var s = document.createElement("span"); s.className = "btn-sub"; s.textContent = "Ebook"; a.appendChild(s); }
     buy.appendChild(a);
   });
 })();
