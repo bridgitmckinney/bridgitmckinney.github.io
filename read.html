@@ -80,7 +80,7 @@
 <script>
 var BOOKS = [
   {id:"second-chances", ready:1, title:"Second Chances", sub:"A second-chance werewolf romance. New release.", apple:"https://books.apple.com/us/book/second-chances/id6845750038",
-   buy:[["Buy on Apple Books","https://books.apple.com/us/book/second-chances/id6845750038"],["Buy on Barnes & Noble","https://www.barnesandnoble.com/w/second-chances-bridgit-mckinney/1152262227?ean=2940167859555"],["Other stores","https://books2read.com/u/7kMwpL",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/second-chances/61209757/"]]},
+   buy:[["Buy on Apple Books","https://books.apple.com/us/book/second-chances/id6845750038"],["Buy on Barnes & Noble","https://www.barnesandnoble.com/w/second-chances-bridgit-mckinney/1152262227?ean=2940167859555"],["Buy the paperback at Barnes & Noble","https://www.barnesandnoble.com/w/second-chances-bridgit-mckinney/1152262227?ean=9798237707441"],["Other stores","https://books2read.com/u/7kMwpL",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/second-chances/61209757/"]]},
   {id:"the-alphas-brother", ready:1, title:"The Alpha’s Brother", sub:"A werewolf romance. New release.", apple:"https://books.apple.com/us/book/the-alphas-brother/id6819500360",
    buy:[["Buy on Apple Books","https://books.apple.com/us/book/the-alphas-brother/id6819500360"],["Buy on Barnes & Noble","https://www.barnesandnoble.com/w/the-alphas-brother-bridgit-mckinney/1151584997?ean=2940197085160"],["Other stores","https://books2read.com/u/476RAL",1],["Buy on ThriftBooks","https://www.thriftbooks.com/w/the-alphas-brother_bridgit-mckinney/60623533/"]]},
   {id:"rook", ready:1, title:"Rook", sub:"A werewolf novel.", apple:"https://books.apple.com/us/book/rook/id6809112728",
@@ -144,7 +144,7 @@ var BOOKS = [
     a.className = "button" + (x[2] ? " alt" : "");
     a.href = x[1];
     a.textContent = x[0];
-    var sub = x[0].indexOf("Apple Books") > -1 ? "Ebook" : x[0].indexOf("ThriftBooks") > -1 ? "Paperback" : x[0].indexOf("Barnes") > -1 ? "NOOK ebook" : ""; if (sub) { a.className += " amazon"; var s = document.createElement("span"); s.className = "btn-sub"; s.textContent = sub; a.appendChild(s); }
+    var sub = x[0].indexOf("Apple Books") > -1 ? "Ebook" : x[0].indexOf("ThriftBooks") > -1 || x[0].indexOf("paperback") > -1 ? "Paperback" : x[0].indexOf("Barnes") > -1 ? "NOOK ebook" : ""; if (sub) { a.className += " amazon"; var s = document.createElement("span"); s.className = "btn-sub"; s.textContent = sub; a.appendChild(s); }
     buy.appendChild(a);
   });
 })();
