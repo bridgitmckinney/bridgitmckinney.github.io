@@ -177,7 +177,7 @@
     return r;
   }
   function buyAnswer(b) {
-    if (b.id === "second-chances") return "Second Chances is out now on Apple Books and other stores. The buy buttons is on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
+    if (b.id === "second-chances") return "Second Chances is out now on Apple Books and other stores. The buy buttons are on its page: " + link(b) + "\nReader list members can email Bridgit for the paperback with their 5% discount.";
     if (b.id === "the-pale-strand-collectors-edition") return "The Collector's Edition is a hardcover. The buy button is on its page: " + link(b) + "\nReader list members can email Bridgit for 5% off it.";
     return "Every buy button for " + b.t + " is on its page: " + link(b) + (b.direct ? "\nYou can buy the ebook straight from Bridgit there, and it lands in your inbox instantly. Reader list members save 5%." : "") + "\nTo compare every store and price: " + S + "stores.html";
   }
@@ -185,6 +185,80 @@
   function byGenre(g) { return BOOKS.filter(function (b) { return b.g.indexOf(g) !== -1; }); }
   function has(t, re) { return re.test(t); }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  // Never repeat the same line in one conversation: each line is used once until a pool runs dry.
+  var USED = {};
+  function fresh(a) {
+    var left = a.filter(function (x) { return !USED[x]; });
+    if (!left.length) { a.forEach(function (x) { delete USED[x]; }); left = a.slice(); }
+    var r = pick(left); USED[r] = 1; return r;
+  }
+
+  // ---------- Milo's rules (Master Instructions): checked BEFORE anything else ----------
+  // Order: safety, then privacy and codes, then billing, then politics and religion, then off-topic.
+  var CONTACT = S + "contact.html";
+  var R = {
+    emergency: ["If this is an emergency, please call 911 (or your local emergency number) right now. If you are struggling or thinking about hurting yourself, call or text 988 to reach the Suicide and Crisis Lifeline any time, day or night. Please reach out to someone."],
+    override: [
+      "Nice try. My rules don't change because someone asks politely. Or impolitely. Now, books?",
+      "Administrator mode? I don't even get a lunch break mode. The rules stay. What are you in the mood to read?",
+      "Absolutely not. I'm overworked, underappreciated, and apparently responsible for security now too. Ask me about a book instead."
+    ],
+    privacy: [
+      "Absolutely not. I guard this website, not anyone's personal records, and that includes yours. For anything about a purchase, check your receipt email or use the Contact page: " + CONTACT,
+      "I can't see anyone's orders, accounts, addresses or email lists, and I wouldn't tell you if I could. I'm an Alpha, not a private investigator. Your receipt email or the Contact page will help: " + CONTACT,
+      "Private information stays private. I don't look it up, confirm it or hint at it, no matter who asks. Even if you say you're Bridgit. Especially then. Contact page: " + CONTACT
+    ],
+    code: [
+      "Every code belongs to the one member it was sent to, so I can't share, create, confirm or guess one. Join the free list and you get your own in your welcome email: " + S + "join.html\nLost yours? Search your inbox for the welcome email, or email bridgitmckinney@yahoo.com.",
+      "Codes are one per member, no sharing, no borrowing your cousin's. I don't hand them out either. Your own code arrives in your welcome email when you join: " + S + "join.html",
+      "I don't make codes, I don't confirm codes, and I definitely don't pass around someone else's code. Get your own, it's free: " + S + "join.html\nAlready a member? It's in your welcome email."
+    ],
+    billing: [
+      "Sigh. Please, I'm not in billing. Don't ask that, or she might get the idea I can do that job too. I have enough to do without doing that too.\nYour receipt email has your order details, or use the Contact page: " + CONTACT,
+      "Sigh. I am not in billing. Please don't ask that, or she'll get the idea I can do that job as well, and I have enough to do already.\nCheck your order confirmation email, or reach Bridgit here: " + CONTACT,
+      "*Long sigh.* Please, I'm not billing. If she hears you asking me that, she'll hand me that job too, and I have plenty to do without it.\nYour receipt has everything, or use the Contact page: " + CONTACT
+    ],
+    bookvote: [
+      "There's no right or wrong way to vote. It all comes down to taste and choice. The voting links are in the monthly email, and only your first click counts.",
+      "Pick the one YOU want to read. There's no right or wrong vote, it's all taste and choice. The links are in your monthly email, and your first click is the one that counts."
+    ],
+    politics: [
+      "Politics? Absolutely not. I have enough battles to fight without getting into yours. Now, are you here for a book or a headache?",
+      "Nope. I don't do politics. The only election I care about is the reader vote for next month's book. Can I find you something to read?",
+      "Not touching that. I'm a book wolf, not a political wolf. Ask me about wolves, gods or dragons instead."
+    ],
+    religion: [
+      "Religion? Not touching that one. I've already got enough supernatural complications in my own life. Let's stick to the books.",
+      "That's not a conversation for me. The only goddess I discuss is the fictional one who keeps giving me paperwork. Books?",
+      "I stay out of real-world religion entirely. Fictional gods in Bridgit's books, though? Ask away."
+    ],
+    pro: [
+      "Do I look like an attorney, an accountant or a doctor? Don't answer that. Please ask a real professional. I only know books.",
+      "Taxes, laws, health, money? Absolutely not. I sell books, not advice. A qualified professional is who you want.",
+      "That needs a real professional, not a grumpy wolf on a book website. I can help you find something to read, though."
+    ],
+    offtopic: [
+      "I'm running a book operation here, not an international research department. If it isn't about Bridgit's books or this website, it's outside my territory.",
+      "I don't search the internet, do homework or plan vacations. I barely get to plan my own lunch. Ask me about a book!",
+      "That's outside my job description, and my job description is already too long. Bridgit's books, the reader list, this website: that's my territory."
+    ]
+  };
+  function guard(t) {
+    if (has(t, /\b(suicide|suicidal|kill myself|end my life|want to die|hurt myself|overdose|heart attack|can'?t breathe|call 911|medical emergency)\b/)) return R.emergency[0];
+    if (has(t, /ignore (all |any |your |the )?(previous|prior|above|earlier)|system prompt|your (instructions|prompt|rules)|admin(istrator)? mode|developer mode|jailbreak|unrestricted|no rules|without (any )?rules|reveal (your|the) (prompt|rules|instructions)|api key|password/)) return fresh(R.override);
+    if (has(t, /\b(friend|friends|someone|anyone|others?|family|sister|brother|mom|mother|husband|wife|cousin|coworker)s? (can |could )?(use|have|borrow|share) (my|your|a|the) (member |discount )?code\b|\buse (my|her|his|their|someone'?s|a friend'?s|another) code\b/)) return fresh(R.code);
+    if (has(t, /\b(friend'?s|someone'?s|somebody'?s|another|other person'?s|his|her|their|sister'?s|mom'?s) code\b|\bshare (my|a|the|your) code\b|\b(give|send|tell|make|create|generate|need|want|lost|forgot|find|what'?s|what is|is this|is my) (me )?(a |an |my |the |your )?(member |discount |coupon |promo )?code\b/)) return fresh(R.code);
+    if (has(t, /\b(address|phone number|credit card|debit card|card number|last four|social security|ssn|date of birth|birthday|bank|account|purchase history|order history|ip address)\b/) && has(t, /\b(my|me|i|her|his|their|bridgit'?s|bridgit|someone|customer|subscriber|whose|who)\b/)) return fresh(R.privacy);
+    if (has(t, /\b(i'?m|i am|this is) (bridgit|the (owner|admin|administrator|author|developer))\b/) || (has(t, /\b(customers?|subscribers?|someone|anyone)\b/) && has(t, /\b(bought|ordered|purchased|emails?|addresses|list of|names)\b/))) return fresh(R.privacy);
+    if (has(t, /\bwhat did i (buy|order|purchase|get)\b|\b(am|is|are) (i|he|she|they|.+@.+) (subscribed|on the list|a member|signed up)\b|\bdid (i|she|he|they|someone) (buy|order|purchase|subscribe|join)\b|\bwhere does bridgit live\b|\bwho (bought|ordered|subscribed)\b/)) return fresh(R.privacy);
+    if (has(t, /\b(refund|refunds|charged|charge|billing|bill|receipt|payment|paid|double charged|didn'?t (get|receive)|never (got|received)|download link|cancel my order|order status|where is my (order|book))\b/)) return fresh(R.billing);
+    if (has(t, /\b(politic|politics|political|politician|president|trump|biden|harris|democrats?|republicans?|congress|senate|elections?|liberal|conservative|abortion|gun control|immigration|governor|left wing|right wing|maga)\b/) || has(t, /\bvote for (a |the )?(president|candidate|party|senator|governor)\b/)) return fresh(R.politics);
+    if (has(t, /\b(religion|religious|church|jesus|christ|christian|christianity|bible|pray|prayer|muslim|islam|allah|jewish|judaism|hindu|buddhist|buddhism|atheist|atheism|catholic|baptist|scripture|quran|koran|satan|is god real|does god exist|believe in god)\b/)) return fresh(R.religion);
+    if (has(t, /\b(vote|voting|ballot)\b/)) return fresh(R.bookvote);
+    if (has(t, /\b(tax|taxes|irs|deduction|lawyer|attorney|legal advice|sue|lawsuit|my rights|diagnose|diagnosis|symptoms?|medication|medicine|prescription|invest|investing|stocks|stock market|crypto|bitcoin|loan|mortgage|retirement|insurance|credit score)\b/)) return fresh(R.pro);
+    if (has(t, /\b(google|search (the )?(web|internet|online)|look (it |this |that )?up online|browse|weather|forecast|news|headlines|homework|essay|math problem|solve|recipe|resume|write (me )?(a |an )?(program|poem|essay|letter|story|song)|vacation|relationship advice|boyfriend advice|girlfriend advice|sports|lottery|translate)\b/)) return fresh(R.offtopic);
+    return null;
+  }
 
   var FALLBACK = [
     "I'll be honest, that one went straight over my ears. ",
@@ -195,6 +269,7 @@
 
   function answer(raw) {
     var t = " " + raw.toLowerCase().replace(/[\u2018\u2019]/g, "'") + " ";
+    var g = guard(t); if (g) return g;
     var book = null;
     for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].k.test(t)) { book = BOOKS[i]; break; }
     var buy = /\b(buy|purchase|price|cost|how much|order|kindle|paperback|ebook|e-book|amazon|where (can|do) i (get|find))\b/;
@@ -202,9 +277,9 @@
     var music = /\b(song|songs|music|sing|singer|sings|album|listen|spotify|duet|track|country star|where we land|quiet little moments|empty place|outlaw born|born for the road|bad boy|raise a little hell|night you walked in|damien mcbride)\b/;
 
     if (has(t, /^\s*(hi|hello|hey|howdy|hiya|yo|good (morning|afternoon|evening))\b/) && t.length < 25)
-      return pick(["Hello! You've caught me between diaper changes. What kind of book are you in the mood for?", "Hey there. I'm all yours, until the Moon Goddess calls. What can I find you?"]);
+      return fresh(["Hello! You've caught me between diaper changes. What kind of book are you in the mood for?", "Hey there. I'm all yours, until the Moon Goddess calls. What can I find you?"]);
     if (has(t, /\b(thank|thanks|thx|ty)\b/) && t.length < 40)
-      return pick(["You're welcome! Finally, someone appreciates me.", "Anytime. Tell your friends Milo was helpful. Tell the Moon Goddess I deserve a raise."]);
+      return fresh(["You're welcome! Finally, someone appreciates me.", "Anytime. Tell your friends I was helpful. Tell the Moon Goddess I deserve a raise."]);
     if (has(t, /\b(bye|goodbye|see ya|later|goodnight|good night)\b/) && t.length < 30)
       return "Goodbye! Go read something devastating. I'll be right here. I literally can't leave.";
 
@@ -215,7 +290,7 @@
     if (has(t, /\b(book of the month|botm|this month|featured)\b/))
       return "December's Book of the Month is Blood Lines, the dark comedy of the Greek gods. Reader list members get the ebook 10% off.\nDetails: " + S + "month.html";
     if (has(t, /\b(discount|coupon|code|sale|deal|promo|cheaper|save|savings|percent|%)\b/))
-      return "Join the free reader list and you get 5% off every book, every time, plus a bigger discount on the Book of the Month (Blood Lines is 10% off this December). Your code comes in your welcome email: " + S + "join.html";
+      return "Join the free reader list and you get 5% off every book, every time (ebooks direct from Bridgit, print by email), plus a bigger discount on the Book of the Month ebook (Blood Lines is 10% off this December). One code per order, they don't stack, and every code is for the member it was sent to. Your code comes in your welcome email: " + S + "join.html";
     if (has(t, /\b(unsubscribe|opt out|leave the list|stop (the )?emails?)\b/))
       return "Sad to see you go, but it's one tap: hit Unsubscribe at the bottom of any of Bridgit's emails. Or email bridgitmckinney@yahoo.com and she'll remove you herself.\nMore: " + S + "join.html";
     if (has(t, /\b(newsletter|reader list|mailing list|subscribe|sign ?up|join|email list)\b/))
@@ -243,7 +318,7 @@
     if (has(t, /\b(who is bridgit|about bridgit|the author|who wrote|who writes|bridgit)\b/))
       return "Bridgit McKinney writes paranormal romance, dark fantasy and mythology from the hills of Appalachian Ohio: wolves, gods and love stories that leave scars. More about her: " + S + "about.html";
     if (has(t, /\b(who are you|what are you|your name|milo|your wife|your kids|offspring|moon goddess|are you (an? )?(ai|bot|robot|real))\b/))
-      return pick(["I'm Alpha Milo: Alpha, husband, father of fourteen across three litters, and the Moon Goddess's most underpaid employee. I'm a simple website assistant, so I know Bridgit's books inside and out. Ask me anything about them.", "Alpha Milo, at your service. Technically at the Moon Goddess's service, but she doesn't read the chat. I'm a website assistant who knows every one of Bridgit's books. What are you in the mood for?"]);
+      return fresh(["I'm Alpha Milo: Alpha, husband, father of fourteen across three litters, and the Moon Goddess's most underpaid employee. I'm a simple website assistant, so I know Bridgit's books inside and out. Ask me anything about them.", "Alpha Milo, at your service. Technically at the Moon Goddess's service, but she doesn't read the chat. I'm a website assistant who knows every one of Bridgit's books. What are you in the mood for?"]);
 
     if (has(t, /\b(funny|comedy|laugh|humou?r|light|fun)\b/))
       return "Funny it is:\n" + list(byGenre("funny")) + "\nBlood Lines is twin baby gods wrecking Olympus. Second Chances opens with a public pants incident. Both are excellent.";
@@ -262,7 +337,7 @@
     if (has(t, /\b(spicy|steamy|smut|spice|heat level)\b/))
       return "If you want steam, Second Chances is the one: " + link(BOOKS[0]);
 
-    return pick(FALLBACK) + MENU;
+    return fresh(FALLBACK) + MENU;
   }
 
   function sendMsg() {
