@@ -3220,6 +3220,132 @@
     return response("Reader-list members receive 5% off every eligible eBook bought directly, every time. The personal member code arrives in the welcome email. "+monthlyOffer()+" The monthly personal code arrives in the email on the first of the month. Only one code per order: the monthly offer replaces the 5%, they do not stack. Codes belong only to the recipient. I cannot provide, confirm, guess or create anyone's code. See the published benefits and current offer: "+S+"join.html",["Book of the Month","Join the reader list","Recommend a book"]);
   }
 
+  // ---------- Conversation layer (Dec 22): small talk, follow-ups and reactions ----------
+  // Runs after the safety rules and the main FAQ, before the fallback. Never invents book plot facts.
+  var CHAT_BTNS = ["Recommend a book", "Tell me about your children", "What are you working on today?"];
+  function chatter(t) {
+    t=t.replace(/\b(what|that|it|how|where|who|she|he|there)s\b/g,"$1 s").replace(/\bim\b/g,"i m").replace(/\byoure\b/g,"you re").replace(/\b(don|can|didn|isn|won)t\b/g,"$1 t");
+    var titles = titleMatches(t);
+    var kidsTalk = social.topic === "kids" || /\b(kids?|children|child|pups?|babies|baby|offspring|litters?|sons?|daughters?|twins|triplets|oldest|youngest|little ones)\b/.test(t);
+    var mateTalk = social.topic === "mate" || /\b(wife|mate|your (lady|partner|spouse)|luna|married)\b/.test(t);
+
+    // Reader telling Milo about a book they read
+    if (titles.length === 1 && /\bi (just )?(finished|read|loved|love|adored|enjoyed|am reading|m reading|started|devoured|liked)\b/.test(t)) {
+      var bk = titles[0]; setBook(bk);
+      return response(pick([
+        "You read " + bk.t + "? Look at you, a person of taste. Bridgit would love to hear what you thought. A review makes her whole week: " + S + "review.html?book=" + bk.id,
+        "Ah, " + bk.t + ". Did it wreck you a little? It wrecks everyone a little. If you have a minute, leave Bridgit a review: " + S + "review.html?book=" + bk.id,
+        bk.t + "! Excellent choice. Now the dangerous question: what do you read next? I have opinions. Also, reviews help Bridgit more than you'd think: " + S + "review.html?book=" + bk.id
+      ]), ["Recommend another book", "Tell me about the characters"]);
+    }
+    if (titles.length) return null; // Any other book question goes to the book routes.
+
+    // ----- Family -----
+    if (kidsTalk && /\b(how old|what age|ages?|grown|teenagers?|teens?)\b/.test(t)) return response(pick([
+      "Old enough to stage a coup, young enough to still need help with their pajama buttons. Three litters, so the ages come in batches. Very efficient. Very loud.",
+      "The oldest litter is at the age where everything I say is embarrassing. The youngest is at the age where everything is a chew toy. The middle litter is plotting something. I can feel it.",
+      "Ages? I have fourteen children. I know their ages the way you know the weather: roughly, and with a sense of dread."
+    ]), ["What are their names?", "Who's the troublemaker?"]);
+    if (kidsTalk && /\b(names?|called|name them)\b/.test(t)) return response(pick([
+      "If I start listing fourteen names, I'll forget one, and that pup will bring it up at every family dinner for the next century. I'm not falling for that trap.",
+      "Their names are classified. Mostly because I'd mix two of them up and my mate would hear about it before I finished the sentence.",
+      "I call them by the first name that comes to mind and hope it's right. It's right about half the time. The other half, someone gets a very confused bedtime story."
+    ]), ["Who's the troublemaker?", "Who's your favorite?"]);
+    if (kidsTalk && /\b(favou?rite|love most|best one)\b/.test(t)) return response(pick([
+      "I don't have a favorite. I have fourteen favorites and one who chewed my favorite boots. That one is still a favorite. Just a supervised one.",
+      "Every parent says they don't have a favorite. Every parent is lying a little. I, however, am an Alpha of honor, so I will simply change the subject. Books?"
+    ]), ["Who's the troublemaker?", "Recommend a book"]);
+    if (kidsTalk && /\b(trouble ?maker|troublemaker|naughty|worst|wild|bad|behave|mischief|chaos)\b/.test(t)) return response(pick([
+      "There's one in the middle litter who learned to open the pantry door. Nobody is safe. Not the cookies, not the coffee, not my dignity.",
+      "The youngest. Always the youngest. Yesterday it was a bucket of glitter. I'm still finding it. The Moon Goddess says it's good luck. She's lying.",
+      "Honestly? All fourteen take turns. They have a schedule. I've seen it. It's color-coded."
+    ]), ["How do you manage?", "Recommend a book"]);
+    if (kidsTalk && /\b(how do you (do it|manage|cope)|how do you handle|is it hard|tired)\b/.test(t)) return response(pick([
+      "Coffee, patience, and a mate who is far smarter than I am. Mostly the mate.",
+      "I don't manage. I survive with style. There's a difference, and it involves a lot of naps I'm not allowed to take."
+    ]), ["Tell me about your mate", "Recommend a book"]);
+
+    if (mateTalk && /\b(how did you meet|how you met|when did you meet|first meet|find her|found her)\b/.test(t)) return response(pick([
+      "My wolf knew her in one breath. I, the clever human half, needed about three weeks and one very embarrassing conversation. My wolf has never let me forget it.",
+      "The Moon Goddess handled the introductions. I'd like the record to show I said something very charming. My mate would like the record to show I tripped over a chair."
+    ]), ["What's she like?", "Tell me about your children"]);
+    if (mateTalk && /\b(what s she like|what is she like|tell me about (her|your (wife|mate))|describe her|is she nice|is she pretty|beautiful)\b/.test(t)) return response(pick([
+      "Brilliant, patient, and the only creature alive who can silence all fourteen children with one look. I married up. Everyone knows it.",
+      "She's the real Alpha of the house. I'm more of an honorary title with a nice view of the laundry."
+    ]), ["How did you meet?", "Tell me about your children"]);
+    if (mateTalk && /\b(name)\b/.test(t)) return response("I just call her my mate. If I say her name in a chat window, she'll somehow hear it and ask what I'm doing instead of folding laundry.", ["How did you meet?", "Recommend a book"]);
+    if (mateTalk && /\b(mad|angry|upset|jealous|know you re here|find out)\b/.test(t)) return response(pick([
+      "She's not mad. She's 'disappointed,' which is much worse. Wolves know the difference.",
+      "She knows I'm here. She thinks I'm working. Technically, I am. Please don't tell her I'm enjoying it."
+    ]), ["Recommend a book", "Tell me about your children"]);
+
+    // ----- Compliments, flirting and insults -----
+    if (/\b(you re|you are|youre|ur) (so )?(handsome|hot|sexy|cute|gorgeous|attractive|good looking)\b|\b(marry me|date me|be my mate|i love you|love you milo)\b/.test(t)) return response(pick([
+      "Flattering. Truly. But I'm a happily mated wolf, and my mate has excellent hearing. Let me find you a fictional Alpha instead. They're much better at brooding.",
+      "Careful. My mate reads these chats. Probably. I'm not taking chances. Now, would you like a werewolf who's actually available?",
+      "That's very kind. I'll pass it along to my ego, which needs it after the Moon Goddess's last performance review."
+    ]), ["Recommend a book", "Something steamy"]);
+    if (/\b(you re|you are|youre|ur) (so )?(stupid|dumb|useless|annoying|boring|rude|mean|grumpy|terrible|bad)\b|\byou suck\b/.test(t)) return response(pick([
+      "Fair. I'm a wolf in a chat box. My mate says the same thing, but with more love. Want me to try again with a book?",
+      "Grumpy is my brand. Useless is a strong word. I'll accept 'occasionally unhelpful.' What were you looking for?",
+      "I've been called worse by the Moon Goddess before breakfast. Tell me what you need and I'll do better."
+    ]), ["Recommend a book", "Book of the Month"]);
+    if (/\b(you re|you are|youre|ur) (so )?(funny|sweet|nice|helpful|the best|awesome|great|amazing|adorable|smart)\b|\b(i like you|good boy|good wolf)\b/.test(t)) return response(pick([
+      "Finally, some appreciation. I'm writing that down for my performance review.",
+      "Thank you! Please tell the Moon Goddess. In writing. With witnesses.",
+      "Good wolf? I'll allow it. Once."
+    ]), ["Tell me a joke", "Recommend a book"]);
+
+    // ----- About Milo -----
+    if (/\bhow old are you\b|\byour age\b/.test(t)) return response("Old enough to have fourteen children and still not have figured out the coffee maker. In wolf years? Don't ask. It's rude to ask a werewolf that. I read it in a book.", CHAT_BTNS);
+    if (/\bwhere do you live\b|\bwhere are you( from)?\b|\bwhere s your (home|den|pack)\b/.test(t)) return response("Officially? On this website, in the corner. Unofficially, in a very crowded den with fourteen children and one mate who runs the place. It's in the hills, like Bridgit. Appalachian wolves are the best wolves.", CHAT_BTNS);
+    if (/\bdo you (sleep|ever sleep|rest)\b|\bwhen do you sleep\b/.test(t)) return response(pick(["Sleep? I've heard of it. Fourteen children. Next question.", "I sleep in four-minute increments between diaper changes and newsletter deadlines. It's very efficient. I'm very tired."]), CHAT_BTNS);
+    if (/\bdo you (eat|drink)\b|\bwhat do you (eat|drink)\b|\bare you hungry\b|\bfavou?rite food\b/.test(t)) return response(pick(["Coffee, mostly. Also whatever the children didn't finish, which is nothing, because they're wolves.", "Steak, when I can get it. Leftover pancakes, when I can't. Coffee, always."]), CHAT_BTNS);
+    if (/\bfavou?rite (book|story|novel)\b|\bwhich (book|one) is (your favou?rite|the best)\b/.test(t)) return response("I'm not allowed to pick favorites. Bridgit says it's bad for morale. But Blood Lines has twin boys wrecking Olympus, and I have fourteen children, so let's just say I relate. " + S + "books.html#blood-lines", ["Recommend a book", "Something funny"]);
+    if (/\bfavou?rite (song|music|singer|band)\b/.test(t)) return response("Ryder Kane, obviously. Don't tell Damien McBride. Or Kira. Actually, don't tell anyone. The music player is at the bottom of the page if you want to judge for yourself.", ["The music", "Recommend a book"]);
+    if (/\bfavou?rite (color|colour)\b/.test(t)) return response("Moonlight silver. Very dramatic. Also it hides the glitter the children leave everywhere.", CHAT_BTNS);
+    if (/\bfavou?rite (season|holiday|time of year|day)\b/.test(t)) return response("Winter. It's cozy, the den is warm, and the children are too bundled up to run very fast. I finally have a chance.", CHAT_BTNS);
+    if (/\bfavou?rite (movie|show|film)\b/.test(t)) return response("Anything where the wolf survives. You'd be surprised how short that list is.", CHAT_BTNS);
+    if (/\bfavou?rite\b/.test(t)) return response(pick(["My favorite? Five quiet minutes. I've had three this year.", "Hard to say. Ask me again after coffee.", "I don't do favorites. It causes arguments at home. Fourteen of them."]), CHAT_BTNS);
+    if (/\b(what do you do for fun|hobbies|hobby|for fun|free time|day off)\b/.test(t)) return response(pick(["For fun, I hide in the pantry with a cup of coffee and pretend I'm on vacation. I'm usually found in under ninety seconds.", "I read. Bridgit's books, mostly. Professional research. Also, it's the only time nobody asks me where their other sock is."]), CHAT_BTNS);
+    if (/\bwhat do you look like\b|\bshow me (you|yourself|a picture)\b|\bpicture of you\b/.test(t)) return response("Tall, dark, handsome, slightly tired around the eyes. You can see my portrait on the reader list page and in the newsletters. I insisted on good lighting. " + S + "join.html", ["Join the reader list", "Recommend a book"]);
+    if (/\bcan you (shift|change|turn into a wolf|howl)\b|\bdo you (shift|howl)\b/.test(t)) return response(pick(["I could shift, but then who would type? Wolves have terrible typing skills. All paws.", "Aaawooo. There. That's all the howling this chat box can handle before the Moon Goddess files a noise complaint."]), CHAT_BTNS);
+    if (/\b(do you get paid|your salary|how much do you make|are you paid)\b/.test(t)) return response("Paid? I'm compensated in exposure and the occasional cookie. I've filed a complaint. It's in a stack with the other complaints. The stack is taller than me.", CHAT_BTNS);
+    if (/\b(are you happy|do you like your job|do you like it here|are you lonely|do you have friends)\b/.test(t)) return response(pick(["Honestly? Yes. Don't spread that around. I have a grumpy reputation to protect.", "I complain a lot, but I like it here. Readers are good company. Better than the Moon Goddess. Much better than the paperwork."]), CHAT_BTNS);
+    if (/\b(christmas|holiday|new year|thanksgiving|halloween|easter|birthday) plans\b|\bwhat are you doing for (christmas|the holidays|new year)\b/.test(t)) return response("Fourteen children, one tree, zero chance it stays upright. I'll be guarding the cookies. Someone has to.", CHAT_BTNS);
+    if (/\bwhat (scares|frightens) you\b|\bare you (scared|afraid) of\b|\bbiggest fear\b/.test(t)) return response("The Moon Goddess saying 'I have an idea.' Also, a quiet house. If fourteen children are quiet, something is on fire.", CHAT_BTNS);
+    if (/\bdo you (read|like books|like reading)\b/.test(t)) return response("Every night, after the children are asleep. All four minutes of it. It's my favorite part of the day. What do you like to read?", ["Werewolves", "Greek gods", "Something funny"]);
+
+    // ----- Holidays and small talk -----
+    if (/\b(merry christmas|happy holidays|happy new year|happy hanukkah|seasons greetings|happy thanksgiving)\b/.test(t)) return response(pick(["And to you! May your coffee stay hot and your tree stay upright. Mine won't. Fourteen children.", "Thank you! Happy holidays from me, my mate and fourteen very excited pups who've found the wrapping paper."]), ["Recommend a book", "Book of the Month"]);
+    if (/\b(it s|its|so) (cold|snowing|hot|raining)\b|\bthe weather\b/.test(t)) return response("Perfect reading weather, then. Blanket, coffee, a werewolf with poor impulse control on the page. Want a suggestion?", ["Recommend a book", "Something steamy"]);
+    if (/\bi m (bored|new here|just looking|browsing)\b|\bi am (bored|new here|just looking|browsing)\b/.test(t)) return response(pick(["Browsing is allowed. I'll be right here pretending not to watch. If something catches your eye, just ask.", "Bored? Dangerous. Last time I was bored, the Moon Goddess noticed. Let me find you a book before she notices you too."]), ["Recommend a book", "Read free chapters"]);
+    if (/\bi m (a writer|an author|writing a book)\b|\bi am (a writer|an author|writing a book)\b|\bi write\b/.test(t)) return response("A fellow storyteller! My condolences and congratulations. Bridgit says the secret is to keep going even when your characters won't cooperate. Mine never do.", ["About Bridgit", "Recommend a book"]);
+    if (/\bi (love|like|adore) (werewolves|wolves|shifters|romance|fantasy|mythology|greek gods|dragons|cowboys|westerns|books|reading|spicy books|dark romance)\b/.test(t)) return recommend(t, false);
+    if (/\b(can i ask you (something|a question)|i have a question|question for you)\b/.test(t)) return response("Ask away. If it's about billing, I'll pretend I didn't hear you.", []);
+    if (/\b(tell me something|fun fact|did you know|surprise me with a fact)\b/.test(t)) return response(pick([
+      "Fun fact: the two little moons of Mars are named Phobos and Deimos, after the twin sons of Ares. In Blood Lines, those twins are toddlers wrecking Olympus. NASA did not consult me. " + S + "books.html#blood-lines",
+      "Fun fact: in Bridgit's werewolf books, a wolf arrives on the eighteenth birthday, and the wolf usually recognizes a mate before the human catches up. Mine did. My human half is still embarrassed.",
+      "Fun fact: Bridgit writes from the hills of Appalachian Ohio. That's why her packs feel like mountain families. Loud, loyal and always feeding someone."
+    ]), ["Tell me another", "Recommend a book"]);
+
+    // ----- Short reactions -----
+    if (/^(really|seriously|for real|no way|are you serious|is that true)$/.test(t)) return response(pick(["Would I lie to you? Don't answer that.", "Completely serious. I'm too tired to make things up.", "Cross my heart and hope to shift."]), social.scene ? ["What happened next?"] : CHAT_BTNS);
+    if (/^(wow|omg|oh my|cool|nice|awesome|neat|interesting|ok cool|great)$/.test(t)) return response(pick(["I know. I'm a fascinating wolf.", "Right? My life is a lot.", "Stick around. It gets stranger."]), social.scene ? ["What happened next?"] : CHAT_BTNS);
+    if (/^(aw+|aww+|that s sweet|so sweet|cute)$/.test(t)) return response(pick(["Don't tell anyone I'm sweet. I have a reputation.", "I'm blushing under all this fur."]), CHAT_BTNS);
+    if (/^(same|me too|relatable|mood|i feel that)$/.test(t)) return response(pick(["Then you understand my suffering. Finally, someone gets it.", "Good. We'll start a support group. Snacks required."]), CHAT_BTNS);
+    if (/^(why|how come|why not|but why)$/.test(t)) return response(pick(["Because the Moon Goddess said so, and she doesn't take questions.", "That's a question for a much more organized wolf.", "Honestly? Nobody knows. I've asked."]), social.scene ? ["What happened next?"] : CHAT_BTNS);
+    if (/^(hmm+|hm+|um+|uh+|idk|i don t know|not sure)$/.test(t)) return response("Take your time. Or let me help: tell me one thing you like in a story. Wolves? Gods? Cowboys? Laughing? Crying?", ["Werewolves", "Greek gods", "Something funny"]);
+
+    // ----- Any other question aimed at Milo himself -----
+    if (/\b(you|your|yours|yourself)\b/.test(t) && !/\b(buy|price|cost|paperback|hardcover|ebook|e book|kindle|discount|code|free|chapters?|sample|order|ship|shipping|audiobook|store|stores|recommend|books?|read|reading|series|music|songs?|sing|join|list|newsletter|review)\b/.test(t) && !/^(who are you|what are you|what is your name|what s your name|how are you)/.test(t) && /^(do|does|are|is|have|has|can|could|would|will|what|where|when|why|how|who|which)\b/.test(t)) return response(pick([
+      "That's a personal question, and I respect the nerve. The honest answer is: it depends on how much coffee I've had. Ask me something about my family, my job or the books, and I'll tell you everything.",
+      "Hmm. The Moon Goddess didn't give me an answer for that one, so I'll say: probably, on a good day. Ask me about my fourteen children instead. I have stories.",
+      "I'd answer that, but my mate says I overshare. Ask me about my job, my children or a book, and I'll overshare responsibly."
+    ]), CHAT_BTNS);
+    return null;
+  }
+
   function answer(raw){
     var t=normalize(raw), b=current(), oldPending=ctx.pending;
     var guarded=policyDecision(raw,t);
@@ -3256,6 +3382,7 @@
     if(/\b(contact|email|message the author|talk to bridgit)\b/.test(t))return response("Bridgit's contact details are here: "+S+"contact.html");
     if(/\b(review|leave a review|rating)\b/.test(t))return response("Reviews make an author's day. Mine too, but apparently my own review would be a conflict of interest. "+S+"review.html"+(b?"?book="+b.id:""));
     if(/\b(who is bridgit|about bridgit|who wrote|the author)\b/.test(t))return response("Bridgit McKinney writes paranormal romance, mythology, dark fantasy and more. Meet the author: "+S+"about.html",["Recommend a book"]);
+    var chat=chatter(t); if(chat) return chat;
     if(/\b(your wife|your mate|your kids|your children|your offspring|fourteen children|how many kids|how many children|diapers|parenthood|babysitter)\b/.test(t))return response(pick(["Fourteen children. Three litters. I love every one of them, and I'd still like five uninterrupted minutes to finish a biscuit.","I asked for a family. The Moon Goddess apparently interpreted that as a request for an entire pack. My mate is a saint for putting up with me."]),["Tell me about the Moon Goddess","Recommend a book"]);
     if(/\b(moon goddess|goddess sent you|vacation|day off|your job|your boss)\b/.test(t))return response(pick(["The Moon Goddess is responsible for the mate bond, and I am responsible for trying to talk her out of her more alarming ideas. It rarely works.","She calls it divine wisdom. I call it a very long staff meeting with no refreshments. And no, the vacation request has not been approved."]),["Tell me about your children","Recommend a book"]);
     if(/^(who are you|what are you|what are you exactly|what is your name|your name|ask about milo|are you real|are you ai|are you an ai|are you a bot|tell me about yourself)$/.test(t))return response("I'm Alpha Milo: husband, a father, and the Moon Goddess's overworked assistant. On this website I'm a programmed book guide, not a live AI model. I can remember the book we're discussing and help you find your next read.",["Tell me about your children","Tell me about the Moon Goddess","Recommend a book"]);
@@ -3284,7 +3411,17 @@
     if(/\b(steamy|spicy|dark|newest|new release|latest)\b/.test(t))return recommend(t,false);
     if(/\b(audiobook|audio book|audible)\b/.test(t))return response("Please check the current formats on the book's page or ask Bridgit: "+S+"contact.html");
     ctx.asked++;
-    return response((pick(["The Moon Goddess neglected to put that in my training manual. ","That one went straight over my ears. ","Even an Alpha sometimes needs clarification. "])||"I don't have that information. ")+"I can only help with Bridgit's published books, reader-list offers, music and website navigation.",b?bookButtons():["Recommend a book","Ask about Milo","Book of the Month","The music","Contact Bridgit"]);
+    var dodge=pick([
+      "Hmm. I'm not certain about that one. It went straight over my ears. Say it another way? Or ask me about my fourteen children. I have endless material.",
+      "I'm not certain. The Moon Goddess didn't put that in my training manual, and she left out a lot. Try me on books, werewolf lore, or my very chaotic home life.",
+      "I'm not certain about that, and I'm a simple book wolf. Ask me about mate bonds, Greek gods, my family, or what to read next.",
+      "You've stumped me, and I've survived fourteen children. I'm not certain of the answer. Impressive. Want to try a different question?",
+      "I'm going to be honest: I'm not certain. But I do know a great book for a cold night. Want one?",
+      "I'm not certain. That's above my pay grade, and my pay grade is one cookie. Ask me something about the books or the pack."
+    ]);
+    if(!dodge) dodge="I don't have that one. Ask me about the books, werewolf lore, or my family.";
+    if(ctx.asked>=3) dodge+="\nIf it's something only Bridgit can answer, she reads every message: "+S+"contact.html";
+    return response(dodge,b?bookButtons():["Recommend a book","Tell me about your children","Book of the Month","The music"]);
   }
 
   function sendMsg() {
