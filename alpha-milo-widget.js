@@ -3230,7 +3230,7 @@
   }
   function monthlyOffer() {
     var now=new Date();
-    if(now.getFullYear()===2026 && now.getMonth()===11) return "The December 2026 Book of the Month ebook offer for reader-list members is 10% off.";
+    if(now.getFullYear()===2026 && now.getMonth()===11) return "December's Book of the Month is Blood Lines, the dark comedy of the Greek gods. Reader-list members get the ebook 10% off.";
     return "For this month's exact offer, check the current published Book of the Month page.";
   }
   function readerBenefits() {
@@ -3391,6 +3391,7 @@
     if(/\b(reading order|series order|read in order|pale strand|what comes next|what book comes after|which book is first)\b/.test(t) && (!matches.length||matches.some(function(x){return x.s||x.id==="the-pale-strand-collectors-edition";}))){
       return response("The Pale Strand reading order is:\n1. A Wolf Remembers\n2. The Cost of Love\n3. The Great War\n4. The Aftermath (in the Collector's Edition).\n\n"+list(byGenre("series")),["A Wolf Remembers","The Cost of Love","The Great War","The Pale Strand: Collector's Edition"]);
     }
+    if(/\b((last|previous|past) months?|november|october)\b/.test(t) && /\b(book|offer|discount|deal|pick|month)\b/.test(t))return response("Last month's offer is over. I only keep track of the current one. "+monthlyOffer()+" Details: "+S+"month.html",["Book of the Month","Get a discount"]);
     if(/\b(book of the month|botm|featured book|this month)\b/.test(t))return response(monthlyOffer()+" The monthly personal code arrives by email on the first of the month. One code per order; the Book of the Month offer replaces the regular 5%, not stacks with it. For the current title and any later month's published offer, see: "+S+"month.html",["Get a discount","Recommend a book"]);
     if(/\b(discount|coupon|promo code|member code|save money|cheaper|member discount|reader list benefits|mailing list benefits)\b/.test(t))return readerBenefits();
     if(/\b(unsubscribe|opt out|stop emails|leave the list)\b/.test(t))return response("Use the unsubscribe link in a reader-list email, or contact Bridgit: "+S+"contact.html");
@@ -3515,7 +3516,9 @@
     }
     function local() { var r; try { r = guarded || answer(clipped); } catch (e) { r = {text:MENU,buttons:CHIPS}; } return r; }
     // Safety first: private or restricted messages are answered on the page and never sent anywhere.
-    if (guarded || !USE_AI) { setTimeout(function () { finish(local(), "rules"); }, 500 + Math.random() * 400); return; }
+    // Offers and prices change monthly: always answer these from the website's own current facts, never the AI.
+    var factQ = /\b(book of the month|botm|this month|last month|next month|monthly (book|pick|offer|deal)|featured book|discounts?|coupons?|promo|codes?|sales?|deals?|percent|price|prices|cost|how much|cheaper|save money|join|sign ?up|subscribe|unsubscribe|reader list|mailing list|email list|newsletter|members?hip|vote|voting)\b|%/i.test(text);
+    if (guarded || !USE_AI || factQ) { setTimeout(function () { finish(local(), "rules"); }, 500 + Math.random() * 400); return; }
     askAI(clipped).then(function (reply) {
       if (reply) finish({text: reply, buttons: []}, "ai");
       else finish(local(), "script");
