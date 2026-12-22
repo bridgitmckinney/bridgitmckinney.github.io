@@ -1,3 +1,2741 @@
+/* ===== Alpha Milo combined lore module V2 (Nova, Dec 22, 2026) ===== */
+/*
+ * Alpha Milo — combined mythology and werewolf lore v2, December 22, 2026
+ * Standalone local answer engine. No extra network calls or dependencies.
+ * Integrator MUST call the existing privacy/scope policyDecision before answer().
+ * Public entries are paraphrases of literary and historical references, not private story notes.
+ * This file can be loaded before the widget, or included in the widget source.
+ * Use createAlphaMiloLore() (legacy createAlphaMiloMythology() alias included).
+ * This provides both expansions in one file; do not load the old mythology script as well.
+ * See integration notes for placement after existing privacy and safety checks.
+ */
+(function(root){
+  'use strict';
+  function createAlphaMiloLore(){
+    var entries=[
+  {
+    "id": "net",
+    "group": "net",
+    "question": "Tell me about Venus, Ares, and the net.",
+    "answer": "In the song of Demodocus in Homer's Odyssey, Book 8, Aphrodite and Ares have a secret affair. Helios discovers it and tells her husband Hephaestus, the smith of the gods. Hephaestus devises invisible, unbreakable bonds and catches them together, then calls the gods to see. Poseidon eventually guarantees compensation and they are released. An embarrassing affair, even by Olympian standards. Bridgit adapts myth in Even Gods Fall; her plot and the ancient tale are not interchangeable.",
+    "aliases": [
+      "Tell me about Venus and Ares and the net",
+      "Tell me about Ares and Aphrodite and the net",
+      "What is the story of Venus Mars and the net",
+      "What is the story of Ares Aphrodite and Hephaestus",
+      "Tell me the story of the net",
+      "Venus and Ares and the net",
+      "Ares Aphrodite net",
+      "Mars and Venus caught in a net",
+      "What happened with the net",
+      "What is the net myth",
+      "Tell me about the affair of Ares and Aphrodite",
+      "Tell me about Venus Aphrodite Ares Mars and the net",
+      "The story of Venus Ares and the net",
+      "What happened between Venus and Ares with the net"
+    ],
+    "next": [
+      "net_tip",
+      "net_trap",
+      "net_release"
+    ]
+  },
+  {
+    "id": "net_setup",
+    "group": "net",
+    "question": "Why were Ares and Aphrodite caught together?",
+    "answer": "In Homer's account, Aphrodite is married to Hephaestus, and Ares secretly courts her. Hephaestus complains about being dishonored and contrasts himself with his handsome rival. Other myths give the gods different marriages or relationships; I wouldn't claim that every ancient author told the same story.",
+    "aliases": [
+      "Why did Venus have an affair with Ares",
+      "Why did Aphrodite have an affair",
+      "Who was Aphrodite married to",
+      "Who was Venus married to in the net story",
+      "Who was Hephaestus married to"
+    ],
+    "next": [
+      "net_tip",
+      "net_trap"
+    ]
+  },
+  {
+    "id": "net_tip",
+    "group": "net",
+    "question": "Who told Hephaestus about the affair?",
+    "answer": "Helios, the sun god, witnesses the lovers in Homer's Odyssey. He informs Hephaestus and later alerts him when they return. Ovid's Roman retelling likewise identifies the Sun. Apollo is associated with the sun in later traditions, but Homer names Helios.",
+    "aliases": [
+      "Who saw Venus and Ares together",
+      "Who told Vulcan",
+      "Who betrayed Aphrodite and Ares",
+      "Was it Helios or Apollo",
+      "Was it Apollo who told Hephaestus",
+      "Who tipped off Hephaestus",
+      "Who discovered the affair"
+    ],
+    "next": [
+      "net_trap",
+      "net_release"
+    ]
+  },
+  {
+    "id": "net_trap",
+    "group": "net",
+    "question": "How did Hephaestus make the net?",
+    "answer": "Homer describes bonds so finely worked that even immortals could not see them, yet they could not break free. Hephaestus places them around the marriage bed and pretends to travel to Lemnos. Ovid describes delicate metal chains in his Roman retelling. A very ingenious smith — although I would advise a less theatrical approach to domestic disagreements.",
+    "aliases": [
+      "How did Vulcan catch Venus and Mars",
+      "How did Hephaestus catch the lovers",
+      "What was the net made of",
+      "What was the trap",
+      "Why couldn't they escape",
+      "How did the net work"
+    ],
+    "next": [
+      "net_humiliation",
+      "net_release"
+    ]
+  },
+  {
+    "id": "net_humiliation",
+    "group": "net",
+    "question": "What happened when the gods saw them?",
+    "answer": "The male gods assemble and laugh at the extraordinary predicament. Homer specifically says the goddesses stay away out of modesty. Apollo and Hermes exchange jokes, but Poseidon takes the matter seriously enough to negotiate their release. I should think both lovers wished the audience had been smaller.",
+    "aliases": [
+      "Who laughed at Ares and Venus",
+      "Who witnessed the lovers in the net",
+      "Why did the gods laugh",
+      "Did the goddesses watch",
+      "Who came to see the net"
+    ],
+    "next": [
+      "net_release",
+      "net_after"
+    ]
+  },
+  {
+    "id": "net_release",
+    "group": "net",
+    "question": "Who freed Ares and Aphrodite from the net?",
+    "answer": "Poseidon intervenes. He promises that Ares will make the proper payment and offers to stand behind that promise if necessary. Hephaestus then loosens the bonds. Homer does not follow the payment to its conclusion, so I won't say it was definitely paid.",
+    "aliases": [
+      "How did the lovers escape",
+      "What did Poseidon do",
+      "Who paid the fine",
+      "Did Ares pay a fine",
+      "How were Venus and Mars released",
+      "What did Hephaestus demand",
+      "What was the ransom"
+    ],
+    "next": [
+      "net_after",
+      "net_humiliation"
+    ]
+  },
+  {
+    "id": "net_after",
+    "group": "net",
+    "question": "What happened after Ares and Aphrodite were freed?",
+    "answer": "In Homer's telling, Ares leaves for Thrace and Aphrodite goes to Paphos on Cyprus. The song does not narrate their entire later relationship. Other traditions make them parents of Phobos, Deimos and Harmonia. That's why I keep the story of the net separate from the other family legends.",
+    "aliases": [
+      "Where did Venus go after the net",
+      "Where did Ares go after the net",
+      "Where did the lovers go",
+      "Did they stay together after the trap",
+      "What happened after the net",
+      "What happened after they were released"
+    ],
+    "next": [
+      "twins",
+      "harmonia"
+    ]
+  },
+  {
+    "id": "net_roman",
+    "group": "net",
+    "question": "How did Ovid tell the story of Venus and Mars?",
+    "answer": "In Metamorphoses, Book 4, Ovid retells the Sun's discovery of Mars and Venus and Vulcan's almost invisible metal trap. The gods see the pair caught together and the episode provokes laughter. It is a Roman literary version rather than a transcript of Homer. In Bridgit's fiction, Ares and Mars are distinct characters.",
+    "aliases": [
+      "Tell me the Roman version of the net",
+      "What did Ovid say about the net",
+      "Is the story in Metamorphoses",
+      "How is the Roman net myth different"
+    ],
+    "next": [
+      "net",
+      "ares_mars"
+    ]
+  },
+  {
+    "id": "net_art",
+    "group": "net",
+    "question": "What paintings show Venus and Mars?",
+    "answer": "Botticelli's Venus and Mars shows Venus awake and Mars asleep while little satyrs play around them. The National Gallery suggests it may have been made to celebrate a marriage. It evokes the lovers and their contrasting powers, but it does not depict Hephaestus's net. Joachim Wtewael actually depicted the discovery in Mars and Venus Surprised by Vulcan, unlike Botticelli. Roman artists and later European painters adapted the couple in distinct ways.",
+    "aliases": [
+      "What about Botticelli Venus and Mars",
+      "Did Botticelli paint the net",
+      "Why is Mars asleep in Botticelli",
+      "What does Venus and Mars painting mean",
+      "Tell me about Wtewaels Mars and Venus",
+      "Who painted Mars and Venus Surprised by Vulcan"
+    ],
+    "next": [
+      "roman_art",
+      "love_war"
+    ]
+  },
+  {
+    "id": "love_war",
+    "group": "love",
+    "question": "Why are love and war paired in mythology?",
+    "answer": "One way to interpret the pairing is as a tension between attraction, conflict, creation and destruction. Hesiod names Harmonia among Ares and Aphrodite's children, which makes harmony an especially compelling literary theme. But the Greeks did not all adopt one philosophical explanation of their affair. Bridgit explores the relationship between love and war in her own fictional world.",
+    "aliases": [
+      "What do Venus and Ares symbolize",
+      "Why are Aphrodite and Ares a couple",
+      "What is the symbolism of Venus and Mars",
+      "What does love and war represent",
+      "Why do love and war go together",
+      "Tell me about the balance of love and war"
+    ],
+    "next": [
+      "harmonia",
+      "empedocles",
+      "roman_ancestry"
+    ]
+  },
+  {
+    "id": "empedocles",
+    "group": "love",
+    "question": "What did Empedocles mean by Love and Strife?",
+    "answer": "The early Greek philosopher Empedocles described earth, water, air and fire acted on by Love and Strife. Love draws different elements together; Strife separates them. He sometimes describes Love as Aphrodite. Calling Strife literally Ares is an interpretive analogy, not an established equivalence in his surviving fragments. It's a fascinating way of thinking about opposites.",
+    "aliases": [
+      "Who was Empedocles",
+      "Tell me about cosmic love and strife",
+      "What are Philia and Neikos",
+      "Did Empedocles equate Ares with Strife",
+      "What are the four roots of Empedocles"
+    ],
+    "next": [
+      "love_war",
+      "duality"
+    ]
+  },
+  {
+    "id": "harmonia",
+    "group": "love",
+    "question": "Who is Harmonia?",
+    "answer": "Hesiod names Harmonia as the daughter of Ares and Aphrodite and the wife of Cadmus, the legendary founder of Thebes. Her name evokes concord or harmony. Readers often interpret her parentage as an image of unity between contrasting powers — love and war. That is a meaningful symbolic reading, not a single official explanation required by every myth.",
+    "aliases": [
+      "Who is the goddess of harmony",
+      "Is Harmonia the daughter of Ares and Aphrodite",
+      "Who married Harmonia",
+      "Who is the sister of Phobos and Deimos",
+      "Why is Harmonia important"
+    ],
+    "next": [
+      "twins",
+      "love_war"
+    ]
+  },
+  {
+    "id": "aphrodite_areia",
+    "group": "love",
+    "question": "Was Aphrodite ever a warrior goddess?",
+    "answer": "Yes, ancient Greek traditions were more varied than the simple label goddess of love suggests. Pausanias records a shrine of Aphrodite Areia in Sparta and an armed image of Aphrodite Urania on Cythera. They show that love, protection and warfare could overlap in local portrayals. Different titles and regions should not be treated as identical.",
+    "aliases": [
+      "Who is Aphrodite Areia",
+      "What is Warlike Aphrodite",
+      "Was Venus a goddess of war",
+      "Was Aphrodite depicted in armor",
+      "What is Aphrodite of Sparta",
+      "Did Aphrodite carry weapons"
+    ],
+    "next": [
+      "venus_victrix",
+      "athena_ares"
+    ]
+  },
+  {
+    "id": "roman_ancestry",
+    "group": "rome",
+    "question": "Why were Venus and Mars important to Rome?",
+    "answer": "Roman foundation traditions connect Mars with Romulus and Remus, whose mother was Rhea Silvia, and Venus with Aeneas, whose father was Anchises. Later Roman genealogies connect these traditions, while the Julian family claimed descent from Aeneas's son Iulus. These are founding legends and claims of ancestry, not evidence of literal supernatural descent.",
+    "aliases": [
+      "How were Venus and Mars connected to Rome",
+      "Are Mars and Venus the parents of Rome",
+      "What are the Roman roots of love and war",
+      "Did Romans descend from Mars and Venus",
+      "Why did Romans honor Mars and Venus",
+      "Were Romans children of love and war"
+    ],
+    "next": [
+      "romulus",
+      "aeneas",
+      "roman_art"
+    ]
+  },
+  {
+    "id": "romulus",
+    "group": "rome",
+    "question": "Who were Romulus and Remus?",
+    "answer": "In Roman tradition, the twins Romulus and Remus are sons of Mars and Rhea Silvia. They survive abandonment, are nursed by a she-wolf, and grow up to become central figures in Rome's foundation story. Romulus is traditionally the founder of Rome. It is a Roman legend; it is not the genealogy of Bridgit's distinct Ares.",
+    "aliases": [
+      "Who was Mars father of",
+      "Was Mars the father of Romulus and Remus",
+      "Who was Rhea Silvia",
+      "How did Mars father Rome",
+      "Did Ares have Romulus and Remus"
+    ],
+    "next": [
+      "aeneas",
+      "roman_ancestry"
+    ]
+  },
+  {
+    "id": "aeneas",
+    "group": "rome",
+    "question": "Who was Aeneas?",
+    "answer": "Aeneas is the Trojan hero, son of Venus and Anchises in Roman tradition. Virgil's Aeneid follows his escape from Troy and journey to Italy. His descendants are connected to Rome's later foundation, and the Julian family claimed descent through his son Iulus. The stories helped express Rome's legendary origins and political identity.",
+    "aliases": [
+      "Was Aeneas the son of Venus",
+      "Who were Aeneas parents",
+      "What is the Aeneid",
+      "How is Venus related to Julius Caesar",
+      "Who is Iulus",
+      "Was Venus the ancestor of Augustus"
+    ],
+    "next": [
+      "roman_ancestry",
+      "venus_victrix"
+    ]
+  },
+  {
+    "id": "mars_ares",
+    "group": "rome",
+    "question": "How did the Romans view Mars differently from Ares?",
+    "answer": "Mars was an important Roman deity associated with warfare, protection and the city's legendary ancestry; Ares in Greek literature is often shown as violent and impetuous. Neither tradition is uniform: Greek Ares also had protective associations, and Roman Mars was still a god of war. Conventional mythology compares them, but Bridgit makes them separate characters.",
+    "aliases": [
+      "What is the difference between the Greek Ares and Roman Mars",
+      "Was Mars more respected than Ares",
+      "Why was Mars important in Rome",
+      "Was Ares just destructive",
+      "Did Mars protect Rome",
+      "How did Mars represent civic duty"
+    ],
+    "next": [
+      "ares_mars",
+      "roman_ancestry"
+    ]
+  },
+  {
+    "id": "venus_victrix",
+    "group": "rome",
+    "question": "What does Venus Victrix mean?",
+    "answer": "Venus Victrix means victorious Venus, an aspect linked with Roman military success. Venus Genetrix stresses ancestry and motherhood. Roman leaders used divine imagery to express legitimacy, prosperity and victory. Linking war and peace is a useful reading of that imagery, but it is not a universal meaning of every Venus-and-Mars story or the sole explanation of the Pax Romana.",
+    "aliases": [
+      "Who was Venus Victrix",
+      "Who was Venus Genetrix",
+      "What was victorious Venus",
+      "How was Venus linked to Roman victory",
+      "What is Pax Romana",
+      "How did love and war symbolize Roman peace"
+    ],
+    "next": [
+      "roman_ancestry",
+      "roman_art"
+    ]
+  },
+  {
+    "id": "roman_art",
+    "group": "rome",
+    "question": "Why did Roman couples have portraits as Mars and Venus?",
+    "answer": "Some Roman patrons commissioned portraits using the idealized bodies of Mars and Venus with individualized faces. Surviving second-century groups, including one in the Louvre, demonstrate that the tradition could commemorate marriage and affection. It is a striking reinterpretation of a couple also famous for a scandal in Greek poetry. A much better anniversary present than an invisible net, in my opinion.",
+    "aliases": [
+      "Tell me about the Roman Mars and Venus statues",
+      "Why were Roman couples depicted as gods",
+      "Did Roman portraits symbolize marriage",
+      "What do the Roman statues of Mars and Venus mean"
+    ],
+    "next": [
+      "net_art",
+      "love_war"
+    ]
+  },
+  {
+    "id": "typhon",
+    "group": "typhon",
+    "question": "Who was Typhon?",
+    "answer": "Typhon, also called Typhoeus, is the monstrous adversary of Zeus. In Hesiod he is Gaia's youngest child by Tartarus after the defeat of the Titans, and has many serpent heads. Hesiod presents Zeus defeating him decisively, while the later Library attributed to Apollodorus gives Zeus a temporary defeat before his final victory. It is a struggle for divine sovereignty, not the same as the Titanomachy.",
+    "aliases": [
+      "Tell me about Typhon",
+      "Tell me more about Typhons war with Zeus",
+      "Tell me about Typhon's war with Zeus",
+      "What is the Typhonomachy",
+      "Who is Typhoeus",
+      "What was the war between Zeus and Typhon",
+      "What was Zeus's greatest monster",
+      "Tell me about the battle of Zeus and Typhon",
+      "Tell me more about Typhon and Zeus",
+      "Who is Typhon",
+      "Typhon",
+      "Typhonomachy",
+      "Typhons war with Zeus"
+    ],
+    "next": [
+      "typhon_origin",
+      "typhon_hesiod",
+      "typhon_apollodorus"
+    ]
+  },
+  {
+    "id": "typhon_origin",
+    "group": "typhon",
+    "question": "Who were Typhon's parents?",
+    "answer": "In Hesiod and Apollodorus, Gaia, the personified Earth, and Tartarus, the abyss, are Typhon's parents. Hesiod places his birth after the Titans are overthrown; Apollodorus places it after the defeat of the Giants and describes Gaia's anger. There are other ancient origin traditions, so the sequence varies with the source.",
+    "aliases": [
+      "Why did Gaia create Typhon",
+      "Who was Typhons mother",
+      "Who was Typhons father",
+      "Why did Typhon attack Zeus",
+      "Was Typhon born from Tartarus",
+      "Why was Typhon born"
+    ],
+    "next": [
+      "typhon_appearance",
+      "typhon_hesiod"
+    ]
+  },
+  {
+    "id": "typhon_appearance",
+    "group": "typhon",
+    "question": "What did Typhon look like?",
+    "answer": "Hesiod describes a monster with a hundred serpentine heads, fiery eyes and a terrifying range of voices. Apollodorus gives him an enormous winged body, human-shaped upper body and vast serpent coils instead of ordinary legs. These are different descriptions, rather than one fixed anatomical portrait.",
+    "aliases": [
+      "How big was Typhon",
+      "How many heads did Typhon have",
+      "Was Typhon a dragon",
+      "What were Typhon's powers",
+      "Did Typhon have snakes for legs"
+    ],
+    "next": [
+      "typhon_hesiod",
+      "typhon_apollodorus"
+    ]
+  },
+  {
+    "id": "typhon_hesiod",
+    "group": "typhon",
+    "question": "How did Zeus defeat Typhon in Hesiod?",
+    "answer": "In the Theogony, their clash shakes the cosmos. Zeus confronts Typhon with thunder and lightning, overcomes the monster, and casts him into Tartarus. Hesiod attributes destructive storm winds to Typhon. He does not describe Zeus losing his tendons or being rescued; those belong to other versions.",
+    "aliases": [
+      "What does Hesiod say about Typhon",
+      "Tell me the Theogony version",
+      "How did Zeus win in the Theogony",
+      "Did Zeus defeat Typhon immediately"
+    ],
+    "next": [
+      "typhon_apollodorus",
+      "typhon_end"
+    ]
+  },
+  {
+    "id": "typhon_apollodorus",
+    "group": "typhon",
+    "question": "What happens in Apollodorus's version of Typhon's war?",
+    "answer": "The Library, traditionally attributed to Apollodorus, tells a longer tale. The frightened gods flee, Zeus fights Typhon, and the monster temporarily overpowers him, removing the sinews from his hands and feet and imprisoning him in a cave. Hermes and Aegipan restore his strength, and Zeus goes on to defeat Typhon. A little assistance can make a rather significant difference, even to the king of the gods.",
+    "aliases": [
+      "Tell me the Apollodorus version",
+      "Tell me the longer Typhon battle",
+      "How did Typhon defeat Zeus",
+      "Did Typhon capture Zeus",
+      "Did Zeus ever lose to Typhon",
+      "Did Typhon beat Zeus",
+      "What happened to Zeus's tendons"
+    ],
+    "next": [
+      "typhon_flee",
+      "typhon_rescue",
+      "typhon_end"
+    ]
+  },
+  {
+    "id": "typhon_flee",
+    "group": "typhon",
+    "question": "Why did the gods flee to Egypt during Typhon's attack?",
+    "answer": "Apollodorus says the gods flee to Egypt and take animal shapes as Typhon pursues them. In Ovid's Metamorphoses, Book 5, a singer describes Apollo as a crow, Diana as a cat and Venus as a fish. Ancient Greek and Roman writers sometimes used the story to explain Egyptian divine images, but it is a Greek literary explanation, not the original account of Egyptian religion. Other versions describe the gods' flight and transformations differently.",
+    "aliases": [
+      "Did the Olympians turn into animals",
+      "Why did the gods become animals",
+      "Did the Greek gods flee Typhon",
+      "Which gods fled to Egypt",
+      "Did Zeus stand alone against Typhon"
+    ],
+    "next": [
+      "typhon_apollodorus",
+      "typhon_rescue"
+    ]
+  },
+  {
+    "id": "typhon_rescue",
+    "group": "typhon",
+    "question": "Who rescued Zeus from Typhon?",
+    "answer": "In Apollodorus, Typhon keeps the incapacitated Zeus in the Corycian cave in Cilicia and hides his sinews under the guard of Delphyne, a female dragon. Hermes and Aegipan recover the sinews and restore them to Zeus. Nonnus's later poem gives Cadmus a different rescue role.",
+    "aliases": [
+      "Who restored Zeus's tendons",
+      "How did Zeus regain his strength",
+      "Who saved Zeus",
+      "What did Hermes and Aegipan do",
+      "Who was Delphyne",
+      "Where did Typhon imprison Zeus",
+      "Who rescued Zeus"
+    ],
+    "next": [
+      "typhon_end",
+      "typhon_nonnus"
+    ]
+  },
+  {
+    "id": "typhon_end",
+    "group": "typhon",
+    "question": "How did Zeus finally defeat Typhon?",
+    "answer": "In Apollodorus, the restored Zeus pursues Typhon to Nysa, where the Fates deceive him with fruit. The struggle continues at Mount Haemus in Thrace before Zeus finally casts Mount Etna upon him in Sicily. Hesiod instead describes Typhon being cast into Tartarus. The Etna story connects the monster's confinement with the volcano and its fires. Those endings belong to separate ancient retellings.",
+    "aliases": [
+      "What happened to Typhon in the end",
+      "How did Zeus win the final battle",
+      "Was Typhon buried under Mount Etna",
+      "Where was Typhon imprisoned",
+      "Did Zeus throw a mountain on Typhon",
+      "Did the Fates trick Typhon"
+    ],
+    "next": [
+      "typhon_storms",
+      "typhon_children"
+    ]
+  },
+  {
+    "id": "typhon_storms",
+    "group": "typhon",
+    "question": "What causes storms and volcanoes in the Typhon myth?",
+    "answer": "Hesiod links Typhon to dangerous storm winds; the tradition placing him beneath Etna connects him with volcanic fire. The modern word typhoon has a complicated linguistic history involving Greek, Arabic and South or East Asian forms, rather than a simple and certain derivation from the monster's name alone. Myth gives the forces of nature a memorable personality.",
+    "aliases": [
+      "Why is Typhon linked to Mount Etna",
+      "Is Typhon the origin of typhoons",
+      "Where does the word typhoon come from",
+      "Is Typhon still trapped under Etna",
+      "Did Typhon cause earthquakes"
+    ],
+    "next": [
+      "typhon_end",
+      "typhon_children"
+    ]
+  },
+  {
+    "id": "typhon_children",
+    "group": "typhon",
+    "question": "Who were Typhon and Echidna's children?",
+    "answer": "Echidna is a female monster associated with a serpentine lower body. In Hesiod's account she and Typhon are linked to the monstrous family including Orthus, Cerberus and the Hydra, and the genealogy goes on to the Chimera. The Nemean Lion and Sphinx have a different parentage or an ambiguous maternal reference in that passage. Other writers vary the family tree.",
+    "aliases": [
+      "Who is Echidna",
+      "Who are the children of Typhon",
+      "Why is Typhon called the father of monsters",
+      "Did Typhon father Cerberus and Hydra",
+      "Was the Nemean Lion Typhons child"
+    ],
+    "next": [
+      "typhon_origin",
+      "typhon_storms"
+    ]
+  },
+  {
+    "id": "typhon_nonnus",
+    "group": "typhon",
+    "question": "Did Phobos and Deimos fight Typhon?",
+    "answer": "Yes, in the late ancient epic Dionysiaca by Nonnus, Zeus enlists his grandsons Phobos and Deimos and equips them with his storm powers to trouble Typhon. That episode belongs to Nonnus, not to Hesiod's earlier version. A family of war gods can be remarkably useful when Olympus is in trouble.",
+    "aliases": [
+      "Did Zeus use Phobos and Deimos against Typhon",
+      "How did the twins help against Typhon",
+      "What did Phobos and Deimos do in the Typhonomachy",
+      "What is Nonnus's version of the Typhon battle"
+    ],
+    "next": [
+      "twins",
+      "twins_roles",
+      "nonnus"
+    ]
+  },
+  {
+    "id": "nonnus",
+    "group": "typhon",
+    "question": "Who was Nonnus?",
+    "answer": "Nonnus of Panopolis was a late ancient Greek-language poet. His Dionysiaca is a long epic about Dionysus, with an expansive version of the battle between Zeus and Typhon. It preserves creative variations distinct from archaic sources such as Hesiod. Ancient mythology has many tellers, not one master document.",
+    "aliases": [
+      "What is the Dionysiaca",
+      "Who wrote the Dionysiaca",
+      "Why does Nonnus have a different myth"
+    ],
+    "next": [
+      "typhon_nonnus",
+      "typhon_hesiod"
+    ]
+  },
+  {
+    "id": "twins",
+    "group": "twins",
+    "question": "Who are Phobos and Deimos?",
+    "answer": "Hesiod names Phobos, Deimos and Harmonia as children of Ares and Aphrodite. Phobos and Deimos embody fear, panic, flight and dread associated with battle. They are closely associated companions of Ares. Bridgit portrays the twins as the children of Ares and Venus in Blood Lines; I can discuss the ancient legends without spoiling the novel.",
+    "aliases": [
+      "Tell me about Phobus and Demos",
+      "Tell me about Phobos and Deimos",
+      "Who are Phobus and Demos",
+      "Tell me about the twins of Ares and Venus",
+      "Who are Ares's sons",
+      "Who are the sons of Ares and Aphrodite",
+      "Who are the twins of Ares and Venus",
+      "Who are the twins in Blood Lines",
+      "Tell me about Phobus and Deimos",
+      "Tell me about Phobos and Demos",
+      "Phobos and Deimos",
+      "Phobus and Demos",
+      "Phobos and Demos"
+    ],
+    "next": [
+      "twins_difference",
+      "twins_roles",
+      "twins_bloodlines"
+    ]
+  },
+  {
+    "id": "twins_difference",
+    "group": "twins",
+    "question": "What is the difference between Phobos and Deimos?",
+    "answer": "Phobos is often rendered as fear, panic or rout, while Deimos is translated as dread or terror. Their meanings overlap, so the distinction between sudden panic and a slower, paralyzing dread is a helpful interpretive shorthand rather than a rigid rule of every ancient text. Phobos also gives us the familiar root of phobia.",
+    "aliases": [
+      "Which twin is fear and which is terror",
+      "What does Phobos mean",
+      "What does Deimos mean",
+      "Which is panic and which is dread",
+      "What is the meaning of Phobus and Demos",
+      "What powers do Phobos and Deimos have"
+    ],
+    "next": [
+      "twins_roles",
+      "twins_moons"
+    ]
+  },
+  {
+    "id": "twins_roles",
+    "group": "twins",
+    "question": "What did Phobos and Deimos do in battle?",
+    "answer": "Ancient poetry describes Phobos and Deimos as fearsome companions of Ares, heightening the terror of battle. In the Iliad they are associated with his horses and the tumult of combat; in Nonnus they have further roles as charioteers and attendants. In Iliad Book 5, Ares returns to Olympus after being wounded and is healed by Paeon; Homer does not credit the twins with rescuing him there. Their personifications overlap.",
+    "aliases": [
+      "Did the twins drive Ares's chariot",
+      "What was the role of the twins",
+      "Were Phobos and Deimos gods of war",
+      "Did Phobos and Deimos accompany Ares",
+      "Were they charioteers of Ares",
+      "What was their battlefield role"
+    ],
+    "next": [
+      "twins_icons",
+      "typhon_nonnus"
+    ]
+  },
+  {
+    "id": "twins_icons",
+    "group": "twins",
+    "question": "How were Phobos and Deimos depicted?",
+    "answer": "Ancient literature describes fearful figures and devices on warriors' shields, and Phobos had a shrine in Sparta. Plutarch reports Alexander making a sacrifice to Phobos before a major battle. These are historical reports about ancient imagery and practices, not advice for present-day worship.",
+    "aliases": [
+      "Was Phobos a lion headed god",
+      "Did Spartan warriors honor Phobos",
+      "Were they shown on shields",
+      "Did Alexander honor Phobos",
+      "What were their symbols",
+      "Why was Phobos associated with shields"
+    ],
+    "next": [
+      "twins_roles",
+      "twins_roman"
+    ]
+  },
+  {
+    "id": "twins_roman",
+    "group": "twins",
+    "question": "What were the Roman names of Phobos and Deimos?",
+    "answer": "Latin authors and translations associate these personifications with such terms as Pavor, Metus, Terror and Formido — words for different aspects of fear. Exact pairings vary by writer or translator. There is no need to force every Greek figure into a single fixed Roman name.",
+    "aliases": [
+      "What are Phobos and Deimos called in Roman mythology",
+      "What are Pavor and Metus",
+      "Were Phobos and Deimos called Terror and Formido",
+      "What is their Latin equivalent"
+    ],
+    "next": [
+      "twins_difference",
+      "twins_moons"
+    ]
+  },
+  {
+    "id": "twins_moons",
+    "group": "twins",
+    "question": "Why are the moons of Mars named Phobos and Deimos?",
+    "answer": "Astronomer Asaph Hall discovered both Martian moons in August 1877. They are named after the mythological sons of Ares, commonly compared to Roman Mars. Phobos is the larger and nearer moon; Deimos is smaller and farther away. Even in astronomy, the twins keep their father company, as it were.",
+    "aliases": [
+      "Who discovered Phobos and Deimos",
+      "Are there moons named after the twins",
+      "Which moon of Mars is larger",
+      "Which moon is closer to Mars",
+      "When were the moons of Mars discovered",
+      "What are the two moons of Mars"
+    ],
+    "next": [
+      "twins",
+      "twins_difference"
+    ]
+  },
+  {
+    "id": "twins_bloodlines",
+    "group": "twins",
+    "question": "Are Phobos and Deimos the twins in Blood Lines?",
+    "answer": "In Bridgit's Blood Lines, Venus and Ares are the parents of Phobos and Deimos. The book blends mythology with dark family comedy on Olympus. Having fourteen children myself, I appreciate the rather unique demands of divine parenthood. I won't reveal the twins' story surprises. Explore the book at https://bridgitmckinney.github.io/books.html#blood-lines.",
+    "aliases": [
+      "Tell me about Phobos and Deimos in Blood Lines",
+      "What are the twins like in Bridgit's books",
+      "Tell me about Ares and Venus children in Blood Lines",
+      "Are the twins Ares and Venus's sons in the book",
+      "Who are the twins in Bridgit's mythology"
+    ],
+    "next": [
+      "twins",
+      "ares_mars"
+    ]
+  },
+  {
+    "id": "eros_family",
+    "group": "love",
+    "question": "Is Eros the son of Ares and Aphrodite?",
+    "answer": "Ancient accounts differ. Hesiod presents primordial Eros near the beginning of the cosmos and separately identifies Phobos, Deimos and Harmonia as the children of Ares and Aphrodite. Other traditions do make the younger Eros a child of Aphrodite, sometimes by Ares, or give him different parents and identify him with the winged love god. In Bridgit's Pale Strand, Eros is primordial, not Venus's son; the Ares–Venus series uses Cupid.",
+    "aliases": [
+      "Who are Eros's parents",
+      "Is Cupid the son of Venus and Ares",
+      "Was Eros born from Ares and Aphrodite",
+      "Is Eros the brother of Phobos and Deimos",
+      "Is Cupid and Eros the same in Bridgit's books",
+      "Was Eros a primordial deity"
+    ],
+    "next": [
+      "harmonia",
+      "twins"
+    ]
+  },
+  {
+    "id": "ares_mars",
+    "group": "rome",
+    "question": "Are Ares and Mars the same god?",
+    "answer": "In conventional Greek and Roman comparisons, Ares is the counterpart of Mars, but their traditions differ. In Bridgit's Ares–Venus fiction, Ares and Mars are separate characters. I will not merge them or assume the plot follows every classical myth. Read Even Gods Fall and Blood Lines for her interpretation.",
+    "aliases": [
+      "Is Ares the same as Mars",
+      "Are Mars and Ares separate in Bridgit's books",
+      "Are Mars and Ares different people",
+      "Is Mars the Roman name for Ares",
+      "Are Venus and Mars together in Even Gods Fall",
+      "What is Bridgit's version of Ares and Mars"
+    ],
+    "next": [
+      "mars_ares",
+      "net"
+    ]
+  },
+  {
+    "id": "duality",
+    "group": "duality",
+    "question": "What are mythological dualities?",
+    "answer": "Literature and philosophy often use contrasts — light and darkness, love and conflict, heaven and earth, form and ecstasy — to explore the way a world comes into being or holds together. These themes differ by author and tradition. We can compare them as literary patterns without claiming that every culture teaches a single shared doctrine.",
+    "aliases": [
+      "Tell me about cosmic dualities",
+      "What are mythological opposing forces",
+      "What is the balance of order and chaos in myths",
+      "What are Greco Roman philosophical pairings",
+      "What are examples of mythological opposites"
+    ],
+    "next": [
+      "apollonian",
+      "gaia_ouranos",
+      "light_dark"
+    ]
+  },
+  {
+    "id": "apollonian",
+    "group": "duality",
+    "question": "What are the Apollonian and Dionysian?",
+    "answer": "In The Birth of Tragedy, the nineteenth-century philosopher Nietzsche uses Apollo and Dionysus to describe contrasting artistic impulses: formed images and individuation on one side, ecstatic expression and collective experience on the other. He sees Greek tragedy as combining the two. This is Nietzsche's interpretation of classical material, not an ancient universal doctrine.",
+    "aliases": [
+      "Tell me about Apollo and Dionysus",
+      "What does Apollo versus Dionysus mean",
+      "What is the balance between reason and ecstasy",
+      "What did Nietzsche say about Apollo and Dionysus",
+      "What is Apollonian and Dionysian duality"
+    ],
+    "next": [
+      "duality",
+      "athena_ares"
+    ]
+  },
+  {
+    "id": "gaia_ouranos",
+    "group": "duality",
+    "question": "Who were Gaia and Ouranos?",
+    "answer": "In Hesiod, Gaia personifies Earth and brings forth starry Ouranos, the Sky. Their union produces the Titans and other offspring; the conflict between them ends with Cronus overthrowing his father. Later readers can interpret the separation as making space for cosmic order, but the narrative is a myth of divine succession.",
+    "aliases": [
+      "Tell me about Uranus and Gaia",
+      "What do sky and earth symbolize",
+      "How were Heaven and Earth separated",
+      "Who separated Gaia and Uranus",
+      "What is the duality of Ouranos and Gaia",
+      "Who is Uranus in mythology"
+    ],
+    "next": [
+      "light_dark",
+      "typhon_origin"
+    ]
+  },
+  {
+    "id": "light_dark",
+    "group": "duality",
+    "question": "Who are Erebus, Nyx, Aether and Hemera?",
+    "answer": "In Hesiod's account, Erebus, personified darkness, and Nyx, Night, arise from Chaos. Nyx and Erebus then become parents of Aether, the bright upper air, and Hemera, Day. That genealogy makes a striking image of brightness emerging from darkness, without turning one pair into pure good and the other into pure evil.",
+    "aliases": [
+      "Tell me about Erebus and Nyx",
+      "Who are Aether and Hemera",
+      "Who are the parents of Day and Light",
+      "What is the myth of light versus darkness",
+      "Who was the goddess of night",
+      "Who is Nyx",
+      "Who is Erebus"
+    ],
+    "next": [
+      "gaia_ouranos",
+      "duality"
+    ]
+  },
+  {
+    "id": "athena_ares",
+    "group": "duality",
+    "question": "What is the difference between Athena and Ares?",
+    "answer": "Athena is often associated with strategic judgment, crafts and protection of cities, while Ares frequently embodies the fury of battle. Homer's Iliad places them in conflict, with Athena helping oppose Ares. This is a useful contrast in literature, but neither god can be reduced to only one trait or role.",
+    "aliases": [
+      "Tell me about Athena and Ares",
+      "What is wisdom versus war",
+      "Athena versus Ares",
+      "Who represents strategic warfare",
+      "Why do Athena and Ares differ",
+      "How do Athena and Ares represent war"
+    ],
+    "next": [
+      "aphrodite_areia",
+      "duality"
+    ]
+  },
+  {
+    "id": "janus",
+    "group": "duality",
+    "question": "Who is Janus?",
+    "answer": "Janus is a Roman god associated with gates, doorways, transitions and beginnings. His two-faced image lends itself to the idea of looking in opposite directions, toward what is behind and what lies ahead. The month of January is named for him. He is distinctly Roman, not simply a Greek god renamed.",
+    "aliases": [
+      "What is the symbolism of Janus",
+      "What is the two faced Roman god",
+      "Who is the Roman god of beginnings and endings",
+      "What does Janus represent"
+    ],
+    "next": [
+      "duality",
+      "roman_ancestry"
+    ]
+  },
+  {
+    "id": "horus_seth",
+    "group": "duality",
+    "question": "What do Horus and Seth represent in Egyptian mythology?",
+    "answer": "The Egyptian stories of Horus and Seth describe struggles around kingship and rightful succession after Osiris. Isis supports Horus. Their conflict can be read alongside Egyptian concepts of maat, right order, and its disruption, but Seth also has protective roles in other accounts. That is a historical literary comparison, not the same story as Zeus and Typhon.",
+    "aliases": [
+      "Tell me about Horus and Seth",
+      "What is the story of Horus versus Seth",
+      "What do Isis and Seth represent",
+      "What are Maat and Isfet",
+      "What is the Egyptian myth of order and disorder"
+    ],
+    "next": [
+      "duality",
+      "typhon"
+    ]
+  },
+  {
+    "id": "persian_duality",
+    "group": "duality",
+    "question": "What do Ahura Mazda and Angra Mainyu represent?",
+    "answer": "In the historical Zoroastrian tradition, Ahura Mazda is associated with wisdom and truth, while Angra Mainyu is associated with destructive opposition. Interpretations vary across texts and periods. Zoroastrianism remains a living faith, so I treat this only as a respectful historical comparison, not as fictional canon or advice about anyone's beliefs.",
+    "aliases": [
+      "Tell me about Ahura Mazda and Angra Mainyu",
+      "What is the ancient Persian contrast of truth and deceit",
+      "Who are Ahura Mazda and Angra Mainyu",
+      "What is the Persian literary duality"
+    ],
+    "next": [
+      "duality"
+    ]
+  },
+  {
+    "id": "shiva_shakti",
+    "group": "duality",
+    "question": "What do Shiva and Shakti represent?",
+    "answer": "In certain South Asian philosophical and theological traditions, Shiva and Shakti can be understood as consciousness and creative divine power. Classical Samkhya distinguishes purusha, consciousness, and prakriti, nature; their exact relationship to Shiva and Shakti depends on the school. These are living traditions, and not equivalents of Ares and Aphrodite or part of Bridgit's canon.",
+    "aliases": [
+      "Tell me about Shiva and Shakti",
+      "What is the symbolism of Shiva and Shakti",
+      "What is the comparison of consciousness and energy",
+      "What are Purusha and Prakriti"
+    ],
+    "next": [
+      "duality"
+    ]
+  },
+  {
+    "id": "boss",
+    "group": "goddess",
+    "question": "Who is the Moon Goddess?",
+    "answer": "In Bridgit's werewolf world, the Moon Goddess gives the gift of the mate bond. She does not create werewolves. Other paranormal authors sometimes write a creator deity, but our rules are distinct. I assist the Goddess, which explains why an Alpha can be this busy.",
+    "aliases": [
+      "Tell me about the Moon Goddess.",
+      "What does the Moon Goddess do?",
+      "Who is the Moon Goddess in Bridgits books",
+      "Tell me about the Moon Goddess in werewolf romance"
+    ],
+    "next": [
+      "goddess_name",
+      "mate_bond"
+    ]
+  },
+  {
+    "id": "goddess_name",
+    "group": "goddess",
+    "question": "What is the Moon Goddess's name?",
+    "answer": "I call her the Moon Goddess. In the Pale Strand series she is specifically named Artemis. I don't apply that name to every other series or assume she is Selene from traditional mythology.",
+    "aliases": [
+      "Is the Moon Goddess Selene?"
+    ],
+    "next": [
+      "artemis",
+      "selene"
+    ]
+  },
+  {
+    "id": "goddess_creation",
+    "group": "goddess",
+    "question": "Did the Moon Goddess create werewolves?",
+    "answer": "No. Her gift to werewolves is the mate bond, not the creation of werewolves themselves. There's a difference, and I have enough assignments without adding the creation of an entire species.",
+    "aliases": [
+      "Does the Moon Goddess create werewolves",
+      "Who creates werewolves in Bridgits books",
+      "Did the Moon Goddess create wolves"
+    ],
+    "next": [
+      "mate_bond",
+      "first_wolf"
+    ]
+  },
+  {
+    "id": "goddess_mistakes",
+    "group": "goddess",
+    "question": "Does the Moon Goddess ever make mistakes?",
+    "answer": "In Bridgit's established shared rules, the Moon Goddess does not make mistakes. A particular story may explore its own exceptions, but I will not reveal unpublished plots or surprises.",
+    "aliases": [
+      "Can mate bonds go wrong?"
+    ],
+    "next": [
+      "rejection",
+      "second_chance"
+    ]
+  },
+  {
+    "id": "goddess_powers",
+    "group": "goddess",
+    "question": "What powers does the Moon Goddess have?",
+    "answer": "Her established role here is the gift of the fated mate bond. Specific supernatural abilities and exceptions depend on the story. I won't invent powers or reveal surprises.",
+    "aliases": [
+      "What is the Moon Goddess’s gift",
+      "What powers does the Moon Goddess have in Bridgits books",
+      "Can the Moon Goddess grant the mate bond"
+    ],
+    "next": [
+      "mate_bond",
+      "goddess_creation"
+    ]
+  },
+  {
+    "id": "artemis",
+    "group": "goddess",
+    "question": "Who is Artemis?",
+    "answer": "Traditional Artemis is associated with the hunt, wild animals and, in later traditions, the moon. She is Apollo's twin. In Bridgit's Pale Strand, Artemis is specifically the Moon Goddess who grants the wolves their mate bond.",
+    "aliases": [
+      "What is Artemis the goddess of?",
+      "Is Artemis Apollo's sister?",
+      "Is Artemis the moon goddess?"
+    ],
+    "next": [
+      "selene",
+      "goddess_name"
+    ]
+  },
+  {
+    "id": "selene",
+    "group": "goddess",
+    "question": "Who is Selene?",
+    "answer": "Selene is the ancient Greek personification of the moon. Artemis also acquired lunar associations, but they are distinct figures in traditional mythology. I don't assume Selene is the Moon Goddess in Bridgit's books.",
+    "aliases": [
+      "Is Selene the goddess of the moon?",
+      "What is the difference between Selene and Artemis?",
+      "Is Selene your boss?"
+    ],
+    "next": [
+      "artemis",
+      "goddess_name"
+    ]
+  },
+  {
+    "id": "werewolf",
+    "group": "transformation",
+    "question": "What is a werewolf?",
+    "answer": "In Bridgit's fictional world, a werewolf has a human side and an inner wolf with its own perspective. Shifting and the supernatural world are part of the stories. These are fictional beings, not a description of real animals.",
+    "aliases": [
+      "What is a wolf shifter?",
+      "What does werewolf mean?",
+      "How are werewolves different from humans?"
+    ],
+    "next": [
+      "first_wolf",
+      "inner_wolf"
+    ]
+  },
+  {
+    "id": "pack",
+    "group": "packlife",
+    "question": "What is a werewolf pack?",
+    "answer": "A pack is a community with leadership, members, responsibilities and territory. Its members protect and support one another. Details differ between series, so don't assume every pack has exactly the same organization.",
+    "aliases": [
+      "How does a pack work?",
+      "Why do wolves live in packs?",
+      "What does pack mean in the books?",
+      "Tell me about werewolf packs",
+      "What is a pack",
+      "How do werewolf packs work"
+    ],
+    "next": [
+      "pack_hierarchy",
+      "pack_infrastructure"
+    ]
+  },
+  {
+    "id": "pack_hierarchy",
+    "group": "governance",
+    "question": "What is pack hierarchy?",
+    "answer": "An Alpha leads the pack, a Beta commonly serves as second-in-command, and a Luna may hold a recognized leadership role. Warriors defend the pack; elders, healers and ordinary members also have important responsibilities. Some authors use Gamma, Delta or Omega, but Bridgit has not established one identical rank ladder across all her worlds. A fictional title is not a measure of someone's worth.",
+    "aliases": [
+      "How are werewolf packs ranked?",
+      "What's the order of pack ranks?",
+      "What is werewolf hierarchy?",
+      "Tell me about werewolf pack hierarchy",
+      "What are the ranks in a werewolf pack",
+      "What are Alpha Beta Gamma and Omega",
+      "What is the order of pack hierarchy",
+      "How does the werewolf hierarchy work",
+      "What is the pack structure",
+      "Tell me about pack ranks"
+    ],
+    "next": [
+      "alpha",
+      "beta",
+      "luna",
+      "gamma"
+    ]
+  },
+  {
+    "id": "alpha",
+    "group": "governance",
+    "question": "What is an Alpha?",
+    "answer": "An Alpha is a pack leader responsible for the safety, decisions and welfare of the pack. Authority is a duty, not simply a title or an opportunity to boss everybody around. Particularly when the other person is your mate.",
+    "aliases": [
+      "What does an Alpha do?",
+      "Who leads the pack?",
+      "What is an Alpha wolf?",
+      "Tell me about Alphas",
+      "What is the role of an Alpha",
+      "What is the Alpha rank"
+    ],
+    "next": [
+      "beta",
+      "alpha_heir"
+    ]
+  },
+  {
+    "id": "beta",
+    "group": "governance",
+    "question": "What is a Beta?",
+    "answer": "A Beta commonly serves as the Alpha's second-in-command and supports the pack's leadership. The precise chain of command can vary by pack.",
+    "aliases": [
+      "Is the Beta second-in-command?",
+      "What does a Beta do?",
+      "What's below an Alpha?",
+      "Tell me about Betas",
+      "What is the role of a Beta",
+      "What is the Beta rank"
+    ],
+    "next": [
+      "alpha",
+      "warrior"
+    ]
+  },
+  {
+    "id": "luna",
+    "group": "governance",
+    "question": "What is a Luna?",
+    "answer": "In werewolf romance, Luna is commonly a title for an Alpha's mate with a recognized leadership role. Her responsibilities and authority depend on the pack and story. I don't reduce a Luna to simply being the Alpha's wife.",
+    "aliases": [
+      "What does a Luna do?",
+      "Is a Luna a leader?",
+      "What is a Luna wolf",
+      "What is the role of the Luna",
+      "Tell me about Lunas"
+    ],
+    "next": [
+      "alpha",
+      "pack_etiquette"
+    ]
+  },
+  {
+    "id": "gamma",
+    "group": "governance",
+    "question": "What is a Gamma?",
+    "answer": "Some werewolf stories use Gamma for another senior rank or a specialist position. Bridgit hasn't established a uniform Gamma rank across her series, so I won't assign every pack the same structure.",
+    "aliases": [
+      "What does Gamma rank mean?",
+      "Is Gamma third in command?",
+      "Is there a Gamma in every pack?",
+      "What is a Gamma wolf",
+      "What does a Gamma do",
+      "Tell me about Gammas"
+    ],
+    "next": [
+      "beta",
+      "warrior"
+    ]
+  },
+  {
+    "id": "omega",
+    "group": "governance",
+    "question": "What is an Omega?",
+    "answer": "The meaning of Omega varies among authors and story worlds. I won't assign one definition to every Bridgit McKinney pack or imply that a member is less worthy because of a rank. Tell me which published story you mean.",
+    "aliases": [
+      "Are Omegas the lowest rank?",
+      "What does omega mean?",
+      "Is an Omega always weak?",
+      "What is an Omega wolf",
+      "Tell me about Omegas",
+      "What is the role of an Omega"
+    ],
+    "next": [
+      "pack_hierarchy",
+      "pack"
+    ]
+  },
+  {
+    "id": "warrior",
+    "group": "packlife",
+    "question": "What are pack warriors?",
+    "answer": "Warriors are responsible for defending the pack and its territory. Training, patrols and protective duties can differ depending on the pack. Bravery involves judgment and restraint, not simply being able to fight.",
+    "aliases": [
+      "What does a warrior do?",
+      "Who protects the borders?",
+      "Who trains the pack?"
+    ],
+    "next": [
+      "border",
+      "pack_etiquette"
+    ]
+  },
+  {
+    "id": "elders",
+    "group": "governance",
+    "question": "What do pack elders do?",
+    "answer": "Elders and councils can help preserve traditions and advise pack leadership. Their actual authority depends on the specific story. I won't invent a single constitutional rule applying to every pack.",
+    "aliases": [
+      "What is the council?",
+      "Can elders overrule the Alpha?",
+      "Who advises the Alpha?"
+    ],
+    "next": [
+      "alpha",
+      "alpha_heir"
+    ]
+  },
+  {
+    "id": "healer",
+    "group": "packlife",
+    "question": "What is a pack healer?",
+    "answer": "A healer is a figure who cares for pack members in a fictional story. Different packs and settings handle healing differently. I can discuss the role without giving real-world medical advice.",
+    "aliases": [
+      "Who looks after injured wolves?",
+      "What does a healer do?"
+    ],
+    "next": [
+      "pack",
+      "warrior"
+    ]
+  },
+  {
+    "id": "lycan",
+    "group": "governance",
+    "question": "What is a Lycan?",
+    "answer": "Bridgit's stories include Lycan royalty and werewolf packs, such as the future Lycan King introduced in Second Chances. I won't invent a universal rule about powers or biological differences; those depend on the story.",
+    "aliases": [
+      "Are Lycans different from werewolves?",
+      "What makes a Lycan different?"
+    ],
+    "next": [
+      "king",
+      "werewolf"
+    ]
+  },
+  {
+    "id": "king",
+    "group": "governance",
+    "question": "What is a Lycan King?",
+    "answer": "The Lycan King is a royal leadership position in the settings that have one. Individual packs still have their own Alphas and responsibilities. For instance, Second Chances introduces Draven as the future Lycan King.",
+    "aliases": [
+      "Who rules the Lycans?",
+      "Does a king outrank an Alpha?",
+      "What is a wolf king?"
+    ],
+    "next": [
+      "alpha_heir",
+      "pack_hierarchy"
+    ]
+  },
+  {
+    "id": "alpha_heir",
+    "group": "governance",
+    "question": "What is an Alpha heir?",
+    "answer": "An Alpha heir is someone expected to inherit a leadership position. The formal rules for succession and whether a challenge or another requirement is involved depend on the particular pack. Being an heir doesn't mean already holding the current Alpha's authority.",
+    "aliases": [
+      "What does heir to the Alpha mean?",
+      "Is the Alpha's son automatically the next Alpha?",
+      "What is Alpha succession?"
+    ],
+    "next": [
+      "alpha",
+      "king"
+    ]
+  },
+  {
+    "id": "rogue",
+    "group": "rogues",
+    "question": "What is a rogue wolf?",
+    "answer": "A rogue is generally a wolf living outside established pack membership. That does not automatically make the individual evil. Their circumstances, affiliations and choices depend on the story.",
+    "aliases": [
+      "Are rogues always dangerous?",
+      "Can a wolf leave a pack?",
+      "What does rogue mean?",
+      "Tell me about rogues",
+      "Tell me about rogue wolves",
+      "Who are rogues",
+      "What is a rogue",
+      "What is a lone wolf in werewolf fiction",
+      "What is a rogue werewolf"
+    ],
+    "next": [
+      "rogue_types",
+      "rogue_pack_bond"
+    ]
+  },
+  {
+    "id": "border",
+    "group": "packlaw",
+    "question": "Why are pack borders important?",
+    "answer": "Pack territory is the area a pack calls home and protects. Visiting or crossing another pack's land can involve permission and etiquette, depending on the book. Rules need to be followed; nobody wants a border dispute over a casual visit.",
+    "aliases": [
+      "What is pack territory?",
+      "Can wolves enter another pack's land?",
+      "Who guards the border?"
+    ],
+    "next": [
+      "warrior",
+      "pack_etiquette"
+    ]
+  },
+  {
+    "id": "pack_etiquette",
+    "group": "packlaw",
+    "question": "How should you address an Alpha or Luna?",
+    "answer": "The books portray pack leadership with respect and appropriate titles, such as Alpha or Luna. Customs vary between packs; I won't prescribe one greeting, bow or ritual for every setting. Respect is a very good place to start.",
+    "aliases": [
+      "What is werewolf etiquette?",
+      "Do wolves bow to an Alpha?",
+      "Do they use titles?"
+    ],
+    "next": [
+      "luna",
+      "alpha"
+    ]
+  },
+  {
+    "id": "pack_link",
+    "group": "packlife",
+    "question": "What is a pack link?",
+    "answer": "A pack link is a fictional connection that allows pack members to communicate mentally in stories where it exists. It is not the same as the relationship between fated mates. The exact limits depend on that book.",
+    "aliases": [
+      "Can pack members mindlink?",
+      "How do wolves communicate within their packs?",
+      "Is the pack link the mate bond?",
+      "What is a mindlink",
+      "Can wolves communicate telepathically with their pack"
+    ],
+    "next": [
+      "wolf_talk",
+      "mate_bond"
+    ]
+  },
+  {
+    "id": "wolf_talk",
+    "group": "transformation",
+    "question": "Can a human talk to their wolf?",
+    "answer": "Yes. In Bridgit's world, the human and inner wolf have distinct perspectives, and they can have conversations and disagree. They are partners in one life, not opponents by default. I quite understand the need for peaceful negotiations.",
+    "aliases": [
+      "Do wolves have their own voice?",
+      "Can the wolf and human disagree?",
+      "Can an Alpha talk to his wolf?"
+    ],
+    "next": [
+      "inner_wolf",
+      "first_wolf"
+    ]
+  },
+  {
+    "id": "inner_wolf",
+    "group": "transformation",
+    "question": "Do wolves have their own personality?",
+    "answer": "The inner wolf and human can have different opinions, instincts and feelings. Their partnership is an important part of the stories. An Alpha's wolf should not belittle the human side, and the way their relationship is portrayed can vary by book.",
+    "aliases": [
+      "Are the human and wolf separate personalities?",
+      "Is the inner wolf independent?",
+      "Can a wolf have opinions?",
+      "What is an inner wolf",
+      "Tell me about the inner wolf",
+      "What is the difference between a human and their wolf"
+    ],
+    "next": [
+      "wolf_talk",
+      "mate_recognition"
+    ]
+  },
+  {
+    "id": "real_wolves",
+    "group": "folklore",
+    "question": "Do real wolves have Alphas and Betas like this?",
+    "answer": "Not in the rigid fictional sense. L. David Mech's 1999 study and the National Park Service describe typical wild packs as family groups guided by their parents, with variations. Dominance can exist, but a constant contest for Alpha, Beta and Omega offices is not the usual wild-pack structure. Fiction uses those ranks as storytelling conventions.",
+    "aliases": [
+      "Is this how wolves behave in nature?",
+      "Are real wolf packs like werewolf packs?",
+      "Is the alpha wolf theory real?",
+      "Are real wild wolf packs led by Alphas",
+      "Are alpha wolves a myth",
+      "Do real wolves have an Alpha hierarchy",
+      "What is a real wolf pack",
+      "Does an Alpha wolf fight for leadership in nature"
+    ],
+    "next": [
+      "rogue_dispersal",
+      "pack_hierarchy"
+    ]
+  },
+  {
+    "id": "alpha_command",
+    "group": "governance",
+    "question": "What is an Alpha command?",
+    "answer": "An Alpha's command can carry supernatural authority in werewolf fiction. How powerful it is, who it affects and when it can be resisted depend on the individual story. Leadership also involves judgment and responsibility.",
+    "aliases": [
+      "What does an Alpha order do?",
+      "Can an Alpha command another wolf?",
+      "Do wolves have to obey an Alpha?",
+      "What is an Alpha voice",
+      "What is a command voice",
+      "What is an Alpha aura"
+    ],
+    "next": [
+      "alpha",
+      "pack_hierarchy"
+    ]
+  },
+  {
+    "id": "alpha_female",
+    "group": "governance",
+    "question": "Can a woman be an Alpha?",
+    "answer": "A female Alpha is a possible leadership role in werewolf fiction; a Luna and a female Alpha need not mean the same thing. The rules of succession and leadership depend on the particular pack in Bridgit's books.",
+    "aliases": [
+      "Can a female wolf lead a pack?",
+      "Is a female Alpha possible?"
+    ],
+    "next": [
+      "alpha",
+      "luna"
+    ]
+  },
+  {
+    "id": "packhouse",
+    "group": "packlife",
+    "question": "What is a pack house?",
+    "answer": "A pack house is commonly a shared home or gathering place for a pack's leadership and members. Its layout and who lives there vary by story. Think of it as a community's center rather than assuming everyone shares one bedroom.",
+    "aliases": [
+      "What does packhouse mean?",
+      "Where does the pack live?"
+    ],
+    "next": [
+      "pack",
+      "pack_hierarchy"
+    ]
+  },
+  {
+    "id": "fullmoon",
+    "group": "transformation",
+    "question": "Do werewolves have to shift during a full moon?",
+    "answer": "Full-moon transformations are common in traditional werewolf fiction, but not a universal rule. Bridgit's stories have their own shifting rules and exceptions, so I won't impose a full-moon requirement on every pack.",
+    "aliases": [
+      "Do wolves shift on a full moon?",
+      "Can werewolves shift whenever they want?"
+    ],
+    "next": [
+      "werewolf",
+      "first_wolf"
+    ]
+  },
+  {
+    "id": "silver",
+    "group": "transformation",
+    "question": "Are werewolves allergic to silver?",
+    "answer": "Silver and wolfsbane appear in some werewolf legends and fantasy stories. Their effects aren't identical across all fictional worlds. I can explain a particular published book's rules where they have been established.",
+    "aliases": [
+      "Does silver hurt werewolves?",
+      "What about wolfsbane?"
+    ],
+    "next": [
+      "vulnerabilities",
+      "shift_limits"
+    ]
+  },
+  {
+    "id": "first_wolf",
+    "group": "transformation",
+    "question": "When does a werewolf get their wolf?",
+    "answer": "The established rule is that a werewolf receives their inner wolf on their eighteenth birthday. Before the wolf arrives, they cannot recognize a fated mate through that wolf. The exact first-shift scene can vary by character and story.",
+    "aliases": [
+      "What age do wolves get their inner wolf?",
+      "When do they first shift?",
+      "Can a child already recognize a mate?",
+      "At what age does the inner wolf arrive",
+      "What age does a werewolf get their wolf",
+      "At what age can a werewolf recognize a mate",
+      "How old do you have to be to get your wolf",
+      "What happens at age eighteen"
+    ],
+    "next": [
+      "mate_recognition",
+      "inner_wolf"
+    ]
+  },
+  {
+    "id": "mate_bond",
+    "group": "bonds",
+    "question": "What is a mate bond?",
+    "answer": "A mate bond is a supernatural connection granted by the Moon Goddess in Bridgit's werewolf stories. The inner wolf recognizes the mate, and the connection can develop through the relationship and marking. Fate is not the same as an obligation to ignore someone's choices.",
+    "aliases": [
+      "What does fated mate mean?",
+      "What is the gift of the Moon Goddess?",
+      "How does the mate bond work?",
+      "What is a fated mate",
+      "Tell me about mate bonds",
+      "Tell me about fated mates",
+      "What are mate bonds",
+      "How do mate bonds work",
+      "What are the mate bond rules"
+    ],
+    "next": [
+      "mate_recognition",
+      "bond_completion",
+      "consent"
+    ]
+  },
+  {
+    "id": "mate_recognition",
+    "group": "bonds",
+    "question": "How do werewolves recognize their mates?",
+    "answer": "In Bridgit's shared rules, the wolf recognizes the mate, often before the human accepts it. Since the wolf arrives on the eighteenth birthday, recognition through that wolf cannot occur earlier. Some stories portray scent or an overwhelming pull; the exact sensory presentation depends on the characters and story.",
+    "aliases": [
+      "What happens when they meet a mate?",
+      "Can the human miss the bond?"
+    ],
+    "next": [
+      "first_wolf",
+      "mate_bond"
+    ]
+  },
+  {
+    "id": "mark",
+    "group": "bonds",
+    "question": "What is a mate mark?",
+    "answer": "A mate mark is a small, distinctive mark resembling a tattoo. Mates may mark each other, and every mark is different. It can deepen the supernatural bond; exactly when certain abilities emerge depends on the established story rules.",
+    "aliases": [
+      "Why do mates mark each other?",
+      "What does the mark look like?",
+      "Is a mate mark like a tattoo?",
+      "Tell me about mate marking",
+      "What is mate marking",
+      "What is the mating bite in werewolf fiction"
+    ],
+    "next": [
+      "bond_completion",
+      "bond_feeling"
+    ]
+  },
+  {
+    "id": "bond_feeling",
+    "group": "bonds",
+    "question": "Can mates feel each other's emotions?",
+    "answer": "Marking deepens the bond so each mate feels the other's presence and emotions, not unrestricted access to thoughts. The connection can also carry the feelings of the other wolf. A particular story may establish limits on when or how wolves communicate, so I won't assume every form of telepathy begins at the same point.",
+    "aliases": [
+      "Can mates read each other's minds?",
+      "Can wolves speak to their mates through the bond?",
+      "What can a completed bond do?",
+      "Can mates read each others minds through the bond",
+      "Is a mate bond telepathic",
+      "Can mates sense each others feelings"
+    ],
+    "next": [
+      "mate_emotions",
+      "bond_betrayal"
+    ]
+  },
+  {
+    "id": "second_chance",
+    "group": "secondchances",
+    "question": "Can a wolf have a second mate?",
+    "answer": "Yes. In Bridgit's shared mate-bond rules, second-chance mates are always possible in every book, though there is no guarantee of when a particular character will find another mate. A second bond does not erase or betray the first. Second Chances explores this premise.",
+    "aliases": [
+      "Can someone find a second-chance mate?",
+      "What happens if a mate dies?",
+      "Can the Goddess give someone another mate?",
+      "What is a second chance mate",
+      "Tell me about second chance mates",
+      "What are second chance mates",
+      "What is a second chance mate bond",
+      "Can a werewolf have two fated mates over their lifetime"
+    ],
+    "next": [
+      "second_paths",
+      "widowed_mate"
+    ]
+  },
+  {
+    "id": "rejection",
+    "group": "rejection",
+    "question": "Can a werewolf reject their mate?",
+    "answer": "Yes. In Bridgit's world, rejection is a formal act spoken face to face; a letter or message cannot do it. The rejected mate remains bonded until the second side completes the rejection. The final severing hurts both mates. These are supernatural story rules, and I will not reveal the outcome for any particular couple.",
+    "aliases": [
+      "Can a fated mate say no?",
+      "What happens if a mate rejects the other?",
+      "How does rejection work?",
+      "What is a rejected mate bond",
+      "Tell me about rejected mates",
+      "Tell me about mate bond rejection",
+      "What is rejection in werewolf romance",
+      "Can a mate reject another mate",
+      "Can the mate bond be broken",
+      "What does a rejected mate mean",
+      "Can wolves reject their fated mates"
+    ],
+    "next": [
+      "rejection_ritual",
+      "rejection_incomplete",
+      "rejection_pain"
+    ]
+  },
+  {
+    "id": "mark_fade",
+    "group": "rejection",
+    "question": "Does a mate mark disappear after rejection?",
+    "answer": "Under the shared mate-bond rules, the mark fades when the rejection is completed. The human and inner wolf may recover at different rates. Every story handles its characters' experiences in its own way.",
+    "aliases": [
+      "What happens to a mark after the bond is severed?"
+    ],
+    "next": [
+      "rejection_final",
+      "rejection_recovery"
+    ]
+  },
+  {
+    "id": "human_mate",
+    "group": "bonds",
+    "question": "Can a werewolf have a human mate?",
+    "answer": "Some of Bridgit's fictional worlds allow human mates. The rules about their bonds and families vary from story to story. I won't assume they apply to every pack.",
+    "aliases": [
+      "Can a human be a fated mate?",
+      "Are all mates werewolves?",
+      "Can humans and wolves have children?",
+      "What is a human mate",
+      "Can a werewolf mate with a human",
+      "Can humans be fated mates"
+    ],
+    "next": [
+      "mate_bond",
+      "werewolf"
+    ]
+  },
+  {
+    "id": "age_gap",
+    "group": "bonds",
+    "question": "Can the Moon Goddess give someone an older or younger mate?",
+    "answer": "In Bridgit's werewolf world, mate recognition through the inner wolf begins only after the wolf arrives at eighteen. Characters may have different ages; the particulars depend on the story.",
+    "aliases": [
+      "Can fated mates have an age difference?",
+      "Must mates be the same age?"
+    ],
+    "next": [
+      "first_wolf",
+      "mate_recognition"
+    ]
+  },
+  {
+    "id": "consent",
+    "group": "bonds",
+    "question": "Does a mate bond mean you have to accept your mate?",
+    "answer": "The stories explore the conflict between fate and individual choice. Characters can accept or resist a bond, and formal rejection is possible. A supernatural connection never makes consent unimportant.",
+    "aliases": [
+      "Can you refuse the bond?",
+      "Is acceptance compulsory?",
+      "Does fate take away free will?"
+    ],
+    "next": [
+      "rejection",
+      "mate_bond"
+    ]
+  },
+  {
+    "id": "folklore_history",
+    "group": "folklore",
+    "question": "How do traditional werewolf legends differ from modern romance?",
+    "answer": "Ancient and medieval stories often explore transformation, punishment, loyalty, secrecy and the boundary between human and animal. Some wolves are frightening; others are sympathetic. The elaborate pack offices, Moon Goddess and supernatural romance bonds familiar from modern fiction are later storytelling conventions, not a universal body of ancient rules. Bridgit has her own carefully established world.",
+    "aliases": [
+      "Tell me about historical werewolf folklore",
+      "What is the history of werewolf lore",
+      "What is the difference between folklore and modern werewolf romance",
+      "Are fated mates traditional werewolf lore",
+      "How has werewolf fiction changed",
+      "Tell me about werewolf folklore"
+    ],
+    "next": [
+      "lycaon_story",
+      "bisclavret",
+      "romance_lore"
+    ]
+  },
+  {
+    "id": "lycaon_story",
+    "group": "folklore",
+    "question": "What is the myth of King Lycaon?",
+    "answer": "In Ovid's Metamorphoses, Lycaon, a king of Arcadia, gravely violates the obligations of hospitality and attempts to deceive Jupiter, the Roman counterpart of Zeus. He is transformed into a wolf as punishment. It is a famous transformation legend, not an account of the creation of Bridgit's werewolves or proof that historical werewolves existed.",
+    "aliases": [
+      "Tell me about King Lycaon",
+      "Who was Lycaon",
+      "Who was the first werewolf in Greek mythology",
+      "Why did Zeus turn Lycaon into a wolf",
+      "What is the Greek origin of werewolves",
+      "Tell me about Lycaon and Zeus"
+    ],
+    "next": [
+      "bisclavret",
+      "folklore_history"
+    ]
+  },
+  {
+    "id": "bisclavret",
+    "group": "folklore",
+    "question": "What is the story of Bisclavret?",
+    "answer": "Marie de France's twelfth-century lai tells of a nobleman who becomes a wolf regularly and needs his clothes to regain his human form. His wife betrays him by arranging for those clothes to be taken, leaving him trapped in wolf form. A king recognizes his unusual loyalty, and the truth eventually emerges. It explores humanity and betrayal rather than modern fated-mate mechanics.",
+    "aliases": [
+      "Tell me about Bisclavret",
+      "Who was Bisclavret",
+      "What is Marie de France's werewolf story",
+      "What is the medieval werewolf poem",
+      "Why did Bisclavret lose his clothes",
+      "What happened to the werewolf's wife in Bisclavret"
+    ],
+    "next": [
+      "folklore_history",
+      "soulmate_roots"
+    ]
+  },
+  {
+    "id": "soulmate_roots",
+    "group": "folklore",
+    "question": "What is the connection between Plato and soul mates?",
+    "answer": "In Plato's Symposium, the character Aristophanes tells a myth of humans originally joined in double bodies, divided by Zeus, who then long for their other halves. It is a literary and philosophical precursor to some modern soulmate imagery, not proof that all romance tropes descend directly from Plato. It says nothing about wolf packs or the Moon Goddess.",
+    "aliases": [
+      "Where did the idea of soul mates come from",
+      "What did Plato say about soul mates",
+      "Tell me about Plato's Symposium and soul mates",
+      "Did Plato invent fated mates",
+      "What is Aristophanes's myth of the missing half"
+    ],
+    "next": [
+      "mate_bond",
+      "romance_lore"
+    ]
+  },
+  {
+    "id": "romance_lore",
+    "group": "folklore",
+    "question": "What are modern werewolf romance tropes?",
+    "answer": "Fated mates, rival packs, Alpha leadership, secret supernatural communities, human mates, rejection and second chances are recurring devices in contemporary werewolf romance. Authors use them differently. There is no single community rulebook, and our books follow Bridgit's own canon rather than automatically adopting every convention found in other stories.",
+    "aliases": [
+      "Tell me about modern werewolf romance",
+      "What are the common werewolf romance rules",
+      "What is contemporary werewolf lore",
+      "What is common in Wattpad werewolf stories",
+      "What are common paranormal romance tropes",
+      "Tell me about fated mate stories"
+    ],
+    "next": [
+      "mate_bond",
+      "pack_hierarchy",
+      "folklore_history"
+    ]
+  },
+  {
+    "id": "folklore_origins",
+    "group": "folklore",
+    "question": "How do werewolves originate in folklore and fiction?",
+    "answer": "Older stories give many origins, including curses, magical transformations and inherited conditions. Modern fiction may use ancestry, a bite or other supernatural causes. Bridgit's shared rule establishes when an inner wolf arrives, but I won't assume she uses every fictional turning mechanism. Her Moon Goddess gives the mate bond; she does not create werewolves.",
+    "aliases": [
+      "Are werewolves born or made",
+      "Can a werewolf become a werewolf from a bite",
+      "Can humans turn into werewolves",
+      "Are werewolves cursed or born",
+      "How does someone become a werewolf",
+      "How are werewolves created"
+    ],
+    "next": [
+      "first_wolf",
+      "goddess_creation",
+      "turning_law"
+    ]
+  },
+  {
+    "id": "leadership_models",
+    "group": "governance",
+    "question": "How do werewolf packs choose their Alpha?",
+    "answer": "Fictional packs may inherit leadership, choose a successor by merit or council decision, or recognize supernatural authority. An Alpha challenge is another story device. In Bridgit's books, succession is tied to the particular pack and storyline; being an Alpha's child does not necessarily mean holding the Alpha's authority today.",
+    "aliases": [
+      "How does a wolf become an Alpha",
+      "How is an Alpha chosen",
+      "Is the Alpha hereditary",
+      "Can an Alpha be elected",
+      "How does pack succession work",
+      "Can a Beta become Alpha",
+      "How does a pack choose its leader"
+    ],
+    "next": [
+      "alpha_heir",
+      "alpha_challenge",
+      "elders"
+    ]
+  },
+  {
+    "id": "delta",
+    "group": "governance",
+    "question": "What is a Delta in a werewolf pack?",
+    "answer": "Some authors use Gamma or Delta for specialist officers responsible for protection, training or administration. There is no universally accepted order for those titles. Bridgit has not established one identical ladder of such ranks across all her books, so I won't invent one.",
+    "aliases": [
+      "What does Delta mean",
+      "What does a Delta do",
+      "Is Delta below Gamma",
+      "What is a Gamma or Delta",
+      "What is a Delta wolf",
+      "Do packs have Deltas"
+    ],
+    "next": [
+      "gamma",
+      "warrior",
+      "pack_hierarchy"
+    ]
+  },
+  {
+    "id": "members",
+    "group": "packlife",
+    "question": "What do ordinary pack members do?",
+    "answer": "Most fictional pack members are people with families, work, friendships and daily responsibilities, not simply soldiers. A pack needs many kinds of work, including food, education and care for its members. My children would certainly collapse the organizational chart if every family member were expected to be a warrior.",
+    "aliases": [
+      "What are pack members",
+      "Do werewolves have jobs",
+      "What does an ordinary wolf do",
+      "What is everyday life in a pack",
+      "Are all pack members warriors",
+      "Can werewolves have normal careers"
+    ],
+    "next": [
+      "pack_infrastructure",
+      "packhouse",
+      "warrior"
+    ]
+  },
+  {
+    "id": "omega_distinction",
+    "group": "governance",
+    "question": "Is a pack Omega the same as an Omegaverse Omega?",
+    "answer": "No. Some pack stories use Omega as a social rank or role, whereas Omegaverse is a separate fictional convention using Alpha, Beta and Omega as imagined biological or social categories. The two overlap in terminology, not necessarily in meaning. Neither fictional framework describes real wolf biology or human social rank.",
+    "aliases": [
+      "What is the difference between a pack Omega and Omegaverse",
+      "Is Omegaverse the same as werewolf romance",
+      "Are all Omega wolves biological Omegas",
+      "Does Omega always mean a submissive wolf"
+    ],
+    "next": [
+      "omega",
+      "real_wolves"
+    ]
+  },
+  {
+    "id": "pack_infrastructure",
+    "group": "packlife",
+    "question": "How does a werewolf pack function day to day?",
+    "answer": "A pack is a community, not just a hierarchy. Fictional packs may organize education, care, housing, work, supplies, diplomacy and protection, with different members contributing. The exact institutions and job assignments depend on each story. As an Alpha, I can assure you that leadership involves a great deal more than dramatic entrances.",
+    "aliases": [
+      "Who runs a pack",
+      "How do packs organize daily life",
+      "Do packs have schools and hospitals",
+      "What does a pack need to function",
+      "How do pack members support each other",
+      "Who manages the pack's affairs"
+    ],
+    "next": [
+      "members",
+      "packhouse",
+      "healer"
+    ]
+  },
+  {
+    "id": "pack_bond",
+    "group": "packlife",
+    "question": "What is a pack bond?",
+    "answer": "Some stories give pack members a supernatural mental connection, sometimes mediated by pack leadership. Authors decide who can communicate, how far the link reaches and whether joining or leaving affects it. It is distinct from the fated mate bond in Bridgit's world. I won't assume that a particular ritual or link rule applies to every pack.",
+    "aliases": [
+      "How does a pack bond work",
+      "Can all pack members talk through a mindlink",
+      "How does an Alpha communicate with the pack",
+      "What is pack telepathy",
+      "Is the pack bond anchored by the Alpha",
+      "Is the pack bond the same as a mating bond"
+    ],
+    "next": [
+      "pack_link",
+      "joining_pack",
+      "mate_bond"
+    ]
+  },
+  {
+    "id": "joining_pack",
+    "group": "packlife",
+    "question": "How does a werewolf join a pack?",
+    "answer": "Admission in fiction can involve invitation, agreement, oath or membership rituals, depending on the setting. Some worlds connect new membership to a pack link; others do not. In Bridgit's stories, pack membership and permission are governed by the particular pack and plot. There is no one universal ritual.",
+    "aliases": [
+      "Can a rogue join a pack",
+      "How are wolves accepted into packs",
+      "Can someone change packs",
+      "How does a wolf leave one pack and join another",
+      "Do wolves need a blood oath to join a pack"
+    ],
+    "next": [
+      "rogue",
+      "pack_bond",
+      "pack_law"
+    ]
+  },
+  {
+    "id": "secrecy",
+    "group": "packlaw",
+    "question": "What is the secrecy rule in werewolf fiction?",
+    "answer": "Many paranormal settings use secrecy to protect the supernatural community and create conflict between its world and the human one. Sometimes that rule is called the Veil. Its scope and consequences are entirely fictional and author-dependent; I won't invent a universal penalty or suggest real-world ways to hide wrongdoing.",
+    "aliases": [
+      "What is the Veil",
+      "Why do werewolves hide from humans",
+      "Can werewolves reveal themselves to humans",
+      "What happens if a human finds out about werewolves",
+      "What is the masquerade in werewolf fiction"
+    ],
+    "next": [
+      "pack_law",
+      "territory_law",
+      "human_mate"
+    ]
+  },
+  {
+    "id": "human_cover",
+    "group": "packlife",
+    "question": "How do werewolf packs interact with human society?",
+    "answer": "Fiction often depicts pack members working, owning property, participating in their communities and balancing supernatural duties with ordinary human life. Some stories make that dual identity a source of tension. Bridgit's books differ in how much the supernatural world intersects with human society. I discuss the storytelling, not real-life deception or evasion.",
+    "aliases": [
+      "Do packs own businesses",
+      "Do wolves live among humans",
+      "Are pack members allowed to work in human towns",
+      "How do packs fit into the modern world"
+    ],
+    "next": [
+      "members",
+      "secrecy",
+      "pack_infrastructure"
+    ]
+  },
+  {
+    "id": "territory_law",
+    "group": "packlaw",
+    "question": "What happens when a wolf crosses another pack's border?",
+    "answer": "Pack territories in fiction are protected homes and can also be political boundaries. Entering without permission may create a dispute or a serious breach of etiquette, depending on the setting. Bridgit's packs take borders seriously, but the rules and penalties depend on the pack and story. I won't claim every trespass automatically causes war.",
+    "aliases": [
+      "What is territorial sovereignty",
+      "Are wolves allowed to cross pack borders",
+      "What happens to trespassers in a werewolf pack",
+      "Can a pack cross another pack's land",
+      "What is border etiquette",
+      "Do packs need permission to enter another territory"
+    ],
+    "next": [
+      "border",
+      "sanctuary",
+      "pack_law"
+    ]
+  },
+  {
+    "id": "pack_law",
+    "group": "packlaw",
+    "question": "What is pack law?",
+    "answer": "In werewolf fiction, pack law describes the customs and rules that organize leadership, membership, territory, protection, secrecy and dispute resolution. Some settings use councils and formal traditions; others rely on a pack's Alpha. Authors establish their own consequences and exceptions. Bridgit's stories do not share every law or punishment from other fictional worlds.",
+    "aliases": [
+      "Tell me about pack law",
+      "What are the laws of a werewolf pack",
+      "What are pack rules",
+      "What is the werewolf code",
+      "What are the core rules of pack law",
+      "Who makes werewolf pack laws"
+    ],
+    "next": [
+      "loyalty_law",
+      "territory_law",
+      "justice"
+    ]
+  },
+  {
+    "id": "loyalty_law",
+    "group": "packlaw",
+    "question": "Do pack members owe absolute loyalty to their Alpha?",
+    "answer": "Loyalty, respect and mutual protection are common pack values. Some stories portray strong supernatural obligations, but that doesn't make obedience or cruelty automatically right. Bridgit's wolves are characters with choices and responsibilities. Whether a command or political dispute can be challenged depends on their particular pack.",
+    "aliases": [
+      "What is loyalty to the pack",
+      "Can a wolf disobey the Alpha",
+      "What happens if a wolf betrays the pack",
+      "Can a pack member disagree with the Alpha",
+      "What is pack loyalty"
+    ],
+    "next": [
+      "alpha_command",
+      "kin_law",
+      "justice"
+    ]
+  },
+  {
+    "id": "kin_law",
+    "group": "packlaw",
+    "question": "What is the taboo against harming a packmate?",
+    "answer": "Many fictional societies treat betrayal and harm within the pack as grave offenses because community survival depends on trust. A story may distinguish a sanctioned challenge from an unlawful attack. Consequences vary by story, and I don't endorse real-world violence or assign a universal supernatural penalty.",
+    "aliases": [
+      "What is kin slaying in werewolf fiction",
+      "What happens if a wolf betrays another pack member",
+      "Can a wolf fight a packmate",
+      "What happens if a wolf attacks a packmate"
+    ],
+    "next": [
+      "justice",
+      "alpha_challenge",
+      "pack_law"
+    ]
+  },
+  {
+    "id": "turning_law",
+    "group": "packlaw",
+    "question": "What is unauthorized turning in werewolf fiction?",
+    "answer": "Some fictional worlds make turning humans possible and restrict it through pack laws because it brings new responsibilities and risks. This is not a universal convention; some worlds don't allow bite-induced turning at all. Bridgit's shared mate-bond rules do not establish a blanket turning law.",
+    "aliases": [
+      "Can a wolf turn a human without permission",
+      "Is a werewolf bite forbidden",
+      "Does the Alpha control who becomes a werewolf",
+      "Can anyone turn a human into a werewolf"
+    ],
+    "next": [
+      "folklore_origins",
+      "secrecy",
+      "pack_law"
+    ]
+  },
+  {
+    "id": "alpha_challenge",
+    "group": "packlaw",
+    "question": "What is an Alpha challenge?",
+    "answer": "In some fantasy settings, a formal challenge is one means of disputing pack leadership. It may be governed by elders, pack traditions or eligibility requirements. Authors decide whether the challenge is a contest, hearing or another ritual. It is not always a fight to the death, and I won't impose it on every Bridgit McKinney pack.",
+    "aliases": [
+      "Can someone challenge an Alpha",
+      "What happens if an Alpha is challenged",
+      "Can a rival become Alpha through a challenge",
+      "What is a challenge for leadership",
+      "How does an Alpha lose leadership"
+    ],
+    "next": [
+      "leadership_models",
+      "alpha_heir",
+      "justice"
+    ]
+  },
+  {
+    "id": "justice",
+    "group": "packlaw",
+    "question": "How do packs enforce their laws?",
+    "answer": "Pack-law stories often use Alpha decisions, councils, hearings or ritual challenges to resolve conflict. Fictional consequences can range from additional responsibilities or loss of rank to banishment and, in harsher settings, severe penalties. These are author-specific plot devices, not a universal legal system or guidance for real disputes.",
+    "aliases": [
+      "What is pack justice",
+      "Who judges pack disputes",
+      "What is a pack tribunal",
+      "Can elders hold trials",
+      "What are punishments for breaking pack law",
+      "How do werewolves deal with traitors"
+    ],
+    "next": [
+      "elders",
+      "rogue_exiles",
+      "sanctuary"
+    ]
+  },
+  {
+    "id": "sanctuary",
+    "group": "packlaw",
+    "question": "What is sanctuary or neutral ground in a werewolf story?",
+    "answer": "In some fictional settings, neutral ground lets rivals meet without ordinary hostilities, allowing diplomacy, trade, meetings and negotiations. A story may establish protection through tradition, a council or mutual agreement. Whether a location is actually neutral depends on the particular world.",
+    "aliases": [
+      "What is neutral territory",
+      "Can rival packs meet on neutral ground",
+      "What is pack sanctuary",
+      "Why are there safe places for pack negotiations"
+    ],
+    "next": [
+      "territory_law",
+      "elders",
+      "cross_pack"
+    ]
+  },
+  {
+    "id": "mating_law",
+    "group": "packlaw",
+    "question": "How does pack law treat fated mates?",
+    "answer": "Werewolf romance often creates tension when a supernatural connection crosses political boundaries or threatens an alliance. Pack traditions might protect mates or pressure them to comply with expectations. In Bridgit's stories, a mate bond is the Moon Goddess's gift, not permission for others to override a character's choice. The precise political rules differ by story.",
+    "aliases": [
+      "Are mates protected by pack law",
+      "Can an Alpha stop a mating",
+      "Do rival packs allow mates to be together",
+      "What are mating rights in pack law",
+      "Can pack rules interfere with a mate bond"
+    ],
+    "next": [
+      "cross_pack",
+      "consent",
+      "pack_law"
+    ]
+  },
+  {
+    "id": "council_variations",
+    "group": "packlaw",
+    "question": "Do all werewolf stories have a High Council?",
+    "answer": "No. Some fictional packs have local elders or regional councils; other worlds give the Alpha more independent authority. Games such as Werewolf: The Apocalypse have their own named fictional codes and mythology, which should not be imported into Bridgit's world. I can describe general conventions without pretending they are our rules.",
+    "aliases": [
+      "What is a High Council in werewolf fiction",
+      "Is there one universal werewolf council",
+      "What does the werewolf council do",
+      "Is pack law the same in every story",
+      "What about the Litany in Werewolf the Apocalypse"
+    ],
+    "next": [
+      "elders",
+      "pack_law"
+    ]
+  },
+  {
+    "id": "rogue_types",
+    "group": "rogues",
+    "question": "What kinds of rogues appear in werewolf fiction?",
+    "answer": "Rogues can be exiles, voluntary wanderers, refugees from a destroyed pack, wolves escaping unfair leadership or characters simply choosing independence. In some stories separation damages a supernatural connection; in others rogues remain fully capable. Being outside a pack doesn't determine whether someone is good, dangerous or even alone.",
+    "aliases": [
+      "What are the different types of rogue wolves",
+      "Are there different types of rogues",
+      "Why do wolves become rogues",
+      "How do werewolves become rogues",
+      "Are all rogues criminals",
+      "Why would a wolf leave the pack"
+    ],
+    "next": [
+      "rogue_exiles",
+      "rogue_wanderers",
+      "rogue_feral"
+    ]
+  },
+  {
+    "id": "rogue_feral",
+    "group": "rogues",
+    "question": "Do rogue wolves become feral?",
+    "answer": "Some fantasy worlds portray loss of the pack bond as causing loneliness, distress or loss of control. Others portray independent wolves who remain entirely rational. It is a fictional condition, not a rule of wolf biology or a description of human mental illness. Bridgit's books do not establish that every rogue becomes feral.",
+    "aliases": [
+      "Does leaving a pack make a werewolf feral",
+      "Do rogues lose their minds",
+      "Can a rogue lose control of their wolf",
+      "What is a feral rogue",
+      "Does a rogue go crazy after leaving a pack"
+    ],
+    "next": [
+      "rogue_types",
+      "rogue_pack_bond",
+      "rogue_wanderers"
+    ]
+  },
+  {
+    "id": "rogue_exiles",
+    "group": "rogues",
+    "question": "Why might a werewolf be exiled?",
+    "answer": "A fictional pack might banish a member for serious betrayal, violating customs or political conflict. In other stories, unjust leaders force out innocent people. Exile is one route to rogue status, not proof of criminality. The specific rules and consequences belong to that story.",
+    "aliases": [
+      "How does a wolf become an exile",
+      "What is banishment in a werewolf pack",
+      "Can a wolf be kicked out of a pack",
+      "Why are wolves banished",
+      "What is an exiled rogue"
+    ],
+    "next": [
+      "rogue_types",
+      "justice",
+      "joining_pack"
+    ]
+  },
+  {
+    "id": "rogue_wanderers",
+    "group": "rogues",
+    "question": "Can a rogue be a peaceful wanderer?",
+    "answer": "Yes, in fictional worlds an independent wolf may seek freedom, peace, a new home or safety after losing their community. Others choose to travel or keep to themselves. It depends on the character rather than the label. I would judge a wolf by their choices, not simply by their membership status.",
+    "aliases": [
+      "Can rogues choose to leave",
+      "Can rogues be good",
+      "Are there innocent rogue wolves",
+      "Can a wolf leave a bad Alpha",
+      "What is a reluctant wanderer",
+      "Are rogue wolves always alone"
+    ],
+    "next": [
+      "rogue_types",
+      "joining_pack",
+      "rogue_dispersal"
+    ]
+  },
+  {
+    "id": "rogue_dispersal",
+    "group": "rogues",
+    "question": "Do real wolves leave their birth pack?",
+    "answer": "Some wild wolves leave their natal family group to establish a new territory or find a partner. That natural dispersal isn't the same as a fictional exile or supernatural rogue status. Real wolves may also travel singly for a period, and different populations and individuals behave differently.",
+    "aliases": [
+      "Do wolves disperse naturally",
+      "Can a young wolf start a new pack",
+      "Do wolves leave to find a mate",
+      "What is a dispersing wolf",
+      "Are real lone wolves rogues"
+    ],
+    "next": [
+      "real_wolves",
+      "rogue_types"
+    ]
+  },
+  {
+    "id": "rogue_pack_bond",
+    "group": "rogues",
+    "question": "Can a rogue still have a mate bond?",
+    "answer": "In stories, the pack link and mate bond are usually distinct ideas. A wolf who leaves a pack may lose membership-related connections if the story provides for them, but that doesn't automatically sever a fated mate bond. In Bridgit's canon the bond is the Moon Goddess's gift and formal rejection has its own rules.",
+    "aliases": [
+      "Does a rogue lose their mate bond when leaving a pack",
+      "Can a rogue find their fated mate",
+      "Do rogues lose their pack link",
+      "Are rogue and mate bonds the same",
+      "Can a rogue have a mate"
+    ],
+    "next": [
+      "rejection",
+      "mate_bond",
+      "joining_pack"
+    ]
+  },
+  {
+    "id": "rogue_comparison",
+    "group": "rogues",
+    "question": "What is the difference between pack wolves and rogues?",
+    "answer": "Pack members typically share community, leadership and resources. Fictional rogues may lack that support or choose independence; some form other groups. Writers use the contrast for stories about belonging, obligation and freedom. A rogue isn't automatically mentally unstable, weaker or a threat.",
+    "aliases": [
+      "Compare pack wolves and rogues",
+      "How do rogues differ from pack wolves",
+      "Are packs safer than being a rogue",
+      "Why do some packs fear rogues",
+      "Is a rogue weaker than a pack wolf"
+    ],
+    "next": [
+      "rogue_types",
+      "pack",
+      "real_wolves"
+    ]
+  },
+  {
+    "id": "shifting",
+    "group": "transformation",
+    "question": "How do werewolves shift?",
+    "answer": "Werewolf stories vary: transformation may be voluntary, tied to strong emotion, limited by training or connected with the moon. The circumstances are fictional, and each author's rules should remain consistent. In Bridgit's shared canon the wolf arrives at eighteen; not every shifting rule or first-shift experience is identical between stories.",
+    "aliases": [
+      "What triggers a werewolf transformation",
+      "Can werewolves control their shift",
+      "Is shifting voluntary",
+      "Does anger make a werewolf shift",
+      "What causes a werewolf to shift",
+      "Do werewolves turn into wolves at will"
+    ],
+    "next": [
+      "first_wolf",
+      "fullmoon",
+      "forms"
+    ]
+  },
+  {
+    "id": "forms",
+    "group": "transformation",
+    "question": "What forms can a werewolf take?",
+    "answer": "Some fiction imagines a werewolf as a large four-legged wolf, while others use a partly human monster or multiple forms. Clothes and physical changes are treated differently by different writers; Bisclavret even depends on clothing as a magical plot device. Bridgit's individual stories determine the exact form and consequences.",
+    "aliases": [
+      "Do werewolves look like real wolves",
+      "Are werewolves bipedal or four legged",
+      "Does a werewolf become a giant wolf",
+      "What happens to clothes when wolves shift",
+      "Do werewolves have monster forms",
+      "What does a shifted wolf look like"
+    ],
+    "next": [
+      "shifting",
+      "bisclavret",
+      "shift_limits"
+    ]
+  },
+  {
+    "id": "shift_limits",
+    "group": "transformation",
+    "question": "What limits do werewolves have when shifting?",
+    "answer": "Fictional transformation may cost stamina or carry injuries between forms; some stories give unusually fast healing, while others make shifting difficult or dangerous. No single rule is universal, and those supernatural effects aren't medical claims. Bridgit's story-specific canon decides how the transformation works.",
+    "aliases": [
+      "Do werewolves get tired from shifting",
+      "Does shifting use energy",
+      "Do injuries carry over between forms",
+      "Can wolves shift when hurt",
+      "Can werewolves heal quickly",
+      "How long can a werewolf stay shifted"
+    ],
+    "next": [
+      "shifting",
+      "silver",
+      "inner_wolf"
+    ]
+  },
+  {
+    "id": "vulnerabilities",
+    "group": "transformation",
+    "question": "What are common werewolf weaknesses in fiction?",
+    "answer": "Silver, wolfsbane and other magical or physical limitations appear in various fantasy traditions. Some authors give wolves heightened senses or rapid recovery with corresponding limitations; others do not. Treat them as story-specific devices, not directions for harming a real animal or real person.",
+    "aliases": [
+      "What are werewolf weaknesses",
+      "Are all werewolves harmed by silver",
+      "Is wolfsbane dangerous to a werewolf",
+      "Can werewolves be hurt by mountain ash",
+      "Are there supernatural weaknesses in werewolf stories",
+      "Do werewolves have weaknesses"
+    ],
+    "next": [
+      "silver",
+      "shift_limits",
+      "folklore_origins"
+    ]
+  },
+  {
+    "id": "sensory_recognition",
+    "group": "bonds",
+    "question": "Do werewolves recognize mates by scent?",
+    "answer": "Scent, a spark or a strong physical pull are common romance devices, but different authors use different signals. Bridgit's shared canon says the inner wolf recognizes the mate, sometimes before the human is willing to accept it. Recognition through the wolf cannot occur before the wolf arrives at eighteen.",
+    "aliases": [
+      "How does a werewolf smell their mate",
+      "What does mate scent mean",
+      "Do fated mates recognize each other instantly",
+      "Is a mate bond a physical pull",
+      "Can wolves recognize a mate by scent or sparks",
+      "What happens when mates scent each other"
+    ],
+    "next": [
+      "mate_recognition",
+      "first_wolf",
+      "consent"
+    ]
+  },
+  {
+    "id": "bond_completion",
+    "group": "bonds",
+    "question": "How is a mate bond completed?",
+    "answer": "Marking is important to Bridgit's mate-bond rules: mates mark each other, the marks are unique and the bond deepens. Other fictional worlds may add different rituals or requirements. I won't prescribe a universal sequence of every private detail; the characters' willingness matters, and the particular story provides the context.",
+    "aliases": [
+      "What does completing the mate bond mean",
+      "What is marking and mating",
+      "How do werewolves complete a bond",
+      "Is marking the same as completing the mate bond",
+      "Does completing a bond require a ritual",
+      "Can both mates mark each other"
+    ],
+    "next": [
+      "mark",
+      "bond_feeling",
+      "consent"
+    ]
+  },
+  {
+    "id": "marking_pressure",
+    "group": "bonds",
+    "question": "Why does an inner wolf want to mark its mate?",
+    "answer": "In Bridgit's shared rules the inner wolf often wants to mark the mate, while the human may choose to wait out of fear, caution or other concerns. The human and wolf are separate characters who can disagree. That creates tension without making a supernatural pull a substitute for the characters' choices.",
+    "aliases": [
+      "Why do wolves push to mark",
+      "Can the human hold back from marking",
+      "What if one mate is not ready",
+      "Can a werewolf wait to mark their mate",
+      "Do wolves want to claim a mate"
+    ],
+    "next": [
+      "inner_wolf",
+      "consent",
+      "bond_completion"
+    ]
+  },
+  {
+    "id": "mate_emotions",
+    "group": "bonds",
+    "question": "What can mates feel through a completed bond?",
+    "answer": "Bridgit's shared rules make marking deepen a bond so each mate can feel the other's presence and emotions, rather than unlimited access to thoughts. The bond can also carry feelings from the other wolf. Certain stories establish additional limits, including when communication is possible. A pack mindlink is a separate concept.",
+    "aliases": [
+      "What does the bond carry",
+      "Can mates feel each other when apart",
+      "Can a mate sense another mate's distress",
+      "Can a mate feel their partner's wolf",
+      "Does the mate bond carry emotions or thoughts",
+      "Can mates feel the other wolf"
+    ],
+    "next": [
+      "bond_feeling",
+      "bond_betrayal",
+      "pack_link"
+    ]
+  },
+  {
+    "id": "bond_betrayal",
+    "group": "bonds",
+    "question": "Can a bonded mate feel infidelity?",
+    "answer": "In Bridgit's shared mate-bond rules, a bonded mate can feel through the connection if the other is unfaithful. A bond that has not been completely rejected can continue to carry painful awareness. Those are supernatural fictional mechanics, not claims about real relationships, and I will not reveal which characters experience them.",
+    "aliases": [
+      "Can werewolves feel when their mate cheats",
+      "Does a mate know when the other is unfaithful",
+      "Can a mate bond carry betrayal",
+      "What happens if a marked mate is unfaithful",
+      "Can a wolf feel its mate with someone else"
+    ],
+    "next": [
+      "rejection_incomplete",
+      "mate_emotions",
+      "consent"
+    ]
+  },
+  {
+    "id": "cross_pack",
+    "group": "bonds",
+    "question": "What happens if fated mates are from rival packs?",
+    "answer": "A mate bond across pack lines can create emotional and political conflict around loyalty, territory, alliances or status. The mechanics of the supernatural connection and the way leaders respond are different questions. Bridgit's stories explore such tensions without establishing one mandatory response across every pack.",
+    "aliases": [
+      "Can mates belong to different packs",
+      "Can an Alpha mate with someone from a rival pack",
+      "What are cross pack mates",
+      "Can a rogue be an Alpha's mate",
+      "What is forbidden romance between packs",
+      "Do fated mates have to come from the same pack"
+    ],
+    "next": [
+      "mating_law",
+      "human_mate",
+      "duty_desire"
+    ]
+  },
+  {
+    "id": "duty_desire",
+    "group": "bonds",
+    "question": "What is the conflict between pack duty and a mate bond?",
+    "answer": "That conflict is one of werewolf romance's strongest storytelling devices: a leader may feel obligations to family, traditions and alliances at the same time as a fated pull toward a partner. Choices have consequences, and the bond doesn't make political or emotional problems disappear. The characters must still decide how they act.",
+    "aliases": [
+      "Why might an Alpha resist a fated mate",
+      "Can pack duty conflict with love",
+      "Why do elders object to a mate",
+      "Can an Alpha choose alliances over their mate",
+      "What if a fated mate doesn't fit a pack's traditions"
+    ],
+    "next": [
+      "cross_pack",
+      "rejection_motives",
+      "consent"
+    ]
+  },
+  {
+    "id": "rejection_motives",
+    "group": "rejection",
+    "question": "Why might a werewolf reject a fated mate?",
+    "answer": "Werewolf romances may depict rejection because of prejudice, rival-pack loyalties, another attachment, fear, pressure from leadership or a decision made to protect someone. A supernatural match doesn't eliminate a person's agency. In Bridgit's books the consequences are serious, and the specific character's reasons belong to that story.",
+    "aliases": [
+      "Why do mates reject each other",
+      "Why would an Alpha reject their mate",
+      "What causes mate rejection",
+      "What reasons are there for a rejected mate",
+      "Why do fated mates reject their partners"
+    ],
+    "next": [
+      "rejection",
+      "rejection_ritual",
+      "duty_desire"
+    ]
+  },
+  {
+    "id": "rejection_ritual",
+    "group": "rejection",
+    "question": "How does a werewolf formally reject their mate?",
+    "answer": "In Bridgit's shared rules rejection is an explicit act spoken face to face. A letter or a message cannot sever the bond. Other authors may invent specific wording, but I will not assign one compulsory formula where Bridgit has not established one. Both sides must complete the rejection before the connection fully ends.",
+    "aliases": [
+      "What are the words for mate rejection",
+      "What is the rejection ritual",
+      "Does a rejection have to be spoken",
+      "Can a letter reject a mate",
+      "Can a text message reject a mate",
+      "Can a werewolf reject their mate in writing",
+      "How do you reject a mate in fiction"
+    ],
+    "next": [
+      "rejection_incomplete",
+      "rejection_final",
+      "rejection_pain"
+    ]
+  },
+  {
+    "id": "rejection_incomplete",
+    "group": "rejection",
+    "question": "What if only one mate rejects the bond?",
+    "answer": "In Bridgit's shared rules, if only one mate formally rejects a completed bond, the other remains bonded until they complete the rejection from their side. They may still feel painful awareness through that incomplete severing. It is not simply an ordinary breakup, and I will not give away any particular couple's outcome.",
+    "aliases": [
+      "Does rejection have to be mutual",
+      "Does rejection need to be accepted",
+      "What happens when one mate refuses to accept rejection",
+      "Can a one sided rejection break the bond",
+      "Are they still mates after one rejects the other",
+      "What if the other mate doesn't reject back"
+    ],
+    "next": [
+      "rejection_pain",
+      "rejection_final",
+      "bond_betrayal"
+    ]
+  },
+  {
+    "id": "rejection_pain",
+    "group": "rejection",
+    "question": "What happens when a completed mate bond is rejected?",
+    "answer": "Bridgit's shared canon shows that when one mate severs a completed connection, the rejected mate can become physically ill and the wolf may withdraw into silence. When the second mate completes the formal rejection, the final severing causes pain to both. These are fictional supernatural effects, not medical advice or a description of actual breakups.",
+    "aliases": [
+      "Does rejection hurt werewolves",
+      "What does mate rejection feel like",
+      "What is the physical effect of a rejected mate bond",
+      "Why do wolves become ill after rejection",
+      "Can bond rejection cause pain",
+      "Does breaking a completed bond affect both mates"
+    ],
+    "next": [
+      "rejection_wolf",
+      "rejection_recovery",
+      "rejection_final"
+    ]
+  },
+  {
+    "id": "rejection_wolf",
+    "group": "rejection",
+    "question": "What happens to the inner wolf after rejection?",
+    "answer": "In Bridgit's canon the rejected wolf may become silent or withdraw in grief. It can ask its human to finish the formal rejection. The human body may recover before the wolf, but the wolf cannot finally heal while still bonded; after the severing is complete it may recover faster than its human. I won't assign identical reactions to every character.",
+    "aliases": [
+      "Can an inner wolf disappear after rejection",
+      "Can the wolf go silent",
+      "Why does the wolf grieve after mate rejection",
+      "Can the wolf ask its human to reject the mate",
+      "Can a wolf heal before its human",
+      "What happens to a wolf with a broken mate bond"
+    ],
+    "next": [
+      "rejection_recovery",
+      "rejection_incomplete",
+      "second_chance"
+    ]
+  },
+  {
+    "id": "rejection_final",
+    "group": "rejection",
+    "question": "What happens when both mates complete a rejection?",
+    "answer": "In Bridgit's shared rules the second mate completes the severing from their side. The final break hurts both mates, the mark fades and the wolf is finally able to heal. An incomplete rejection is a different condition from a fully severed bond. Reconciliation, recovery or a new relationship depends on the story.",
+    "aliases": [
+      "What happens when a rejected mate accepts the rejection",
+      "When is rejection final",
+      "When does a broken bond end",
+      "What happens after both reject",
+      "Does final rejection hurt both mates",
+      "Can both sides sever a mate bond"
+    ],
+    "next": [
+      "mark_fade",
+      "rejection_recovery",
+      "second_chance"
+    ]
+  },
+  {
+    "id": "rejection_recovery",
+    "group": "rejection",
+    "question": "How do werewolves recover from rejection?",
+    "answer": "In Bridgit's canon physical recovery and the inner wolf's emotional recovery do not necessarily happen together. Full rejection allows the wolf to begin healing; there is no universal recovery timetable. Romance authors may explore grief, renewed trust, independence or second chances. A new bond does not erase the earlier experience.",
+    "aliases": [
+      "Can a rejected wolf recover",
+      "How does a broken mate bond heal",
+      "How long does a rejected mate take to heal",
+      "Can a rejected mate find happiness again",
+      "What happens after the bond is broken",
+      "Can a wolf heal from rejection"
+    ],
+    "next": [
+      "rejection_wolf",
+      "second_chance",
+      "rejection_arcs"
+    ]
+  },
+  {
+    "id": "rejection_arcs",
+    "group": "rejection",
+    "question": "What are the common stories after a rejected mate bond?",
+    "answer": "Modern romance often explores renewed trust after regret, the rejected character finding their own strength, or a new connection after healing. Some stories choose reconciliation; others choose independence or a second-chance mate. None of those outcomes is guaranteed, and a character's growth matters more than an automatic revenge or reunion.",
+    "aliases": [
+      "What is a grovel arc",
+      "What is a rejected mate revenge arc",
+      "Why do rejectors regret rejecting mates",
+      "Can rejected mates become powerful",
+      "What happens to the rejector in werewolf romance",
+      "What is a rejected mate trope"
+    ],
+    "next": [
+      "second_chance",
+      "rejection_recovery",
+      "chosen_mate"
+    ]
+  },
+  {
+    "id": "second_paths",
+    "group": "secondchances",
+    "question": "How can a werewolf receive a second-chance mate?",
+    "answer": "In Bridgit's shared rules second-chance mates are always possible across the books. Loss or a completed rejection may form part of the story's history, but a new bond does not erase or betray the first. Other authors allow a chosen partner rather than another fated connection. There is no guaranteed timetable for a second chance.",
+    "aliases": [
+      "How do second chance mates happen",
+      "Can a widow have a second mate",
+      "Can a rejected mate get another mate",
+      "Can fate give a wolf another partner",
+      "Can the Moon Goddess grant another bond",
+      "Does a new mate replace the first"
+    ],
+    "next": [
+      "second_chance",
+      "widowed_mate",
+      "chosen_mate"
+    ]
+  },
+  {
+    "id": "widowed_mate",
+    "group": "secondchances",
+    "question": "What happens when a werewolf loses their mate?",
+    "answer": "In Bridgit's books losing a mate can devastate both the human and the inner wolf. Healing takes time, and losing one bond does not prevent another; second-chance mates are always possible. Loving again does not undo the first relationship. I won't spoil the individual stories.",
+    "aliases": [
+      "What is a widowed mate",
+      "Can a werewolf survive losing a mate",
+      "How does a wolf react when their mate dies",
+      "Does the wolf grieve when a mate dies",
+      "Can a widow find a fated mate again"
+    ],
+    "next": [
+      "second_chance",
+      "second_paths",
+      "second_emotions"
+    ]
+  },
+  {
+    "id": "chosen_mate",
+    "group": "secondchances",
+    "question": "What is the difference between a chosen mate and a fated mate?",
+    "answer": "In romance fiction a fated mate is recognized through a supernatural connection, while a chosen mate usually describes a partnership formed by personal choice. Authors decide whether a chosen partner gains similar supernatural abilities. Bridgit's common rules allow genuine second-chance fated mates; I won't assume every chosen relationship has the same mechanics.",
+    "aliases": [
+      "What is a chosen mate",
+      "Can a werewolf choose their mate",
+      "Can a werewolf love someone other than their fated mate",
+      "Are chosen mates the same as second chance mates",
+      "Does a chosen mate have the same bond"
+    ],
+    "next": [
+      "consent",
+      "second_paths",
+      "mate_bond"
+    ]
+  },
+  {
+    "id": "second_emotions",
+    "group": "secondchances",
+    "question": "Does a second-chance mate bond feel different?",
+    "answer": "Some romance writers contrast an intense first connection with a quieter or more mature second relationship. That is a narrative possibility, not a universal supernatural rule. Bridgit's canon explicitly says the second bond does not erase or betray the first; the characters' history and choices determine their experience.",
+    "aliases": [
+      "Is a second mate weaker than the first",
+      "Is a second chance bond calmer",
+      "Does a second bond erase the first",
+      "Does a wolf have to forget their first mate",
+      "Can a wolf love two mates at different points in life"
+    ],
+    "next": [
+      "second_chance",
+      "widowed_mate",
+      "second_politics"
+    ]
+  },
+  {
+    "id": "second_politics",
+    "group": "secondchances",
+    "question": "Can second-chance mates cause problems within a pack?",
+    "answer": "A second partner may challenge family expectations, past alliances, inherited status or attachment to a former leader. Authors use these disagreements to explore loyalty and grief. Bridgit has not made second-chance bonds universally forbidden or second-class, and the individual pack and story decide the consequences.",
+    "aliases": [
+      "Why would elders object to a second mate",
+      "What if an Alpha's second mate is human",
+      "Why do packs resist second chance mates",
+      "Can a second mate cause conflict between packs"
+    ],
+    "next": [
+      "cross_pack",
+      "second_emotions",
+      "second_chance"
+    ]
+  }
+];
+    var byId=Object.create(null), index=Object.create(null);
+    function norm(value) {
+      return String(value).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+        .replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    }
+    function keyify(value){
+      return norm(value).replace(/^(?:alpha )?milo(?: |$)/,'')
+        .replace(/ (?:alpha )?milo$/,'').replace(/^please /,'')
+        .replace(/ please$/,'').trim();
+    }
+    entries.forEach(function(e){
+      byId[e.id]=e;
+      [e.question].concat(e.aliases).forEach(function(q){index[norm(q)]=e.id;});
+    });
+    var last=null, seen=[];
+    var labels={net:'the affair and the net',love:'love and war',rome:'Roman mythology',typhon:'Typhon and Zeus',twins:'Phobos and Deimos',duality:'mythological contrasts'};
+    Object.assign(labels,{"goddess": "the Moon Goddess", "folklore": "werewolf folklore and romance", "governance": "pack leadership and hierarchy", "packlife": "daily life inside packs", "packlaw": "fictional pack laws", "rogues": "rogue wolves", "transformation": "werewolf transformation and the inner wolf", "bonds": "mate bonds", "rejection": "mate rejection", "secondchances": "second-chance mates"});
+    // Curated short follow-ups apply only within the active subject.
+    var follows={
+      net:{'who told him':'net_tip','who saw them':'net_tip','who found out':'net_tip','who told vulcan':'net_tip','what was it made of':'net_trap','how did he make it':'net_trap','how did he catch them':'net_trap','who saw them caught':'net_humiliation','who laughed':'net_humiliation','who helped them':'net_release','who freed them':'net_release','how did they escape':'net_release','where did they go':'net_after','what happened after that':'net_after','what happened after they escaped':'net_after','what about their children':'twins','did they have children':'twins','who were their children':'twins','what about the roman version':'net_roman'},
+      love:{'who was their daughter':'harmonia','what about their daughter':'harmonia','who were their children':'twins','what about their children':'twins','were her powers warlike':'aphrodite_areia','what about rome':'roman_ancestry'},
+      rome:{'and in greek mythology':'mars_ares','who were the twins':'romulus','who was their mother':'romulus','who was her son':'aeneas','what about the paintings':'net_art','what about the statues':'roman_art'},
+      typhon:{'who were his parents':'typhon_origin','who was his mother':'typhon_origin','who was his father':'typhon_origin','why was he born':'typhon_origin','what did he look like':'typhon_appearance','how big was he':'typhon_appearance','how many heads':'typhon_appearance','how did zeus win':'typhon_end','how did zeus lose':'typhon_apollodorus','how was zeus rescued':'typhon_rescue','who rescued him':'typhon_rescue','who saved him':'typhon_rescue','where was he imprisoned':'typhon_end','where did zeus put him':'typhon_end','what about his children':'typhon_children','who were his children':'typhon_children','who was his mate':'typhon_children','what about the twins':'typhon_nonnus','what about the other version':'typhon_apollodorus','what is the other version':'typhon_apollodorus','what does hesiod say':'typhon_hesiod','what does apollodorus say':'typhon_apollodorus'},
+      twins:{'what are their powers':'twins_difference','what is the difference':'twins_difference','what is the difference between them':'twins_difference','who are their parents':'twins','who is their father':'twins','who is their mother':'twins','what about their sister':'harmonia','who is their sister':'harmonia','did they have a sister':'harmonia','what did they do':'twins_roles','what did they do in battle':'twins_roles','what about their roman names':'twins_roman','what about the moons':'twins_moons','what about typhon':'typhon_nonnus','what about the book':'twins_bloodlines','what about blood lines':'twins_bloodlines'},
+      duality:{'give me another example':'apollonian','what about sky and earth':'gaia_ouranos','what about night and day':'light_dark','what about egypt':'horus_seth','what about persia':'persian_duality','what about shiva and shakti':'shiva_shakti'}
+    };
+    Object.assign(follows,{"goddess": {"is she artemis": "goddess_name", "is she diana": "goddess_name", "does she make wolves": "goddess_creation", "did she create them": "goddess_creation", "did she create werewolves": "goddess_creation", "is she the creator of all wolves": "goddess_creation", "did she create the packs": "goddess_creation", "what is her gift": "goddess_powers", "can she choose the wrong mate": "goddess_mistakes", "is she always right": "goddess_mistakes", "can she control mate bonds": "goddess_powers", "can she decide who mates with whom": "goddess_powers", "what about second chances": "second_chance"}, "folklore": {"what about lycaon": "lycaon_story", "what about medieval stories": "bisclavret", "what about plato": "soulmate_roots", "what about modern fiction": "romance_lore", "what about real wolves": "real_wolves"}, "governance": {"who is in charge": "alpha", "who is second in command": "beta", "what about the beta": "beta", "what about the luna": "luna", "what about gamma": "gamma", "what about delta": "delta", "what about omega": "omega", "what about the elders": "elders", "what about warriors": "warrior", "can they challenge him": "alpha_challenge", "how is the next one chosen": "leadership_models", "what about the king": "king", "what about female leaders": "alpha_female", "what about pack law": "pack_law"}, "packlife": {"what about a pack link": "pack_link", "how do they communicate": "pack_link", "how do they join": "joining_pack", "what about their jobs": "members", "where do they live": "packhouse", "what about their borders": "border", "what about people": "human_cover"}, "packlaw": {"what about trespassers": "territory_law", "what about secrecy": "secrecy", "what about betrayal": "kin_law", "what happens if they break it": "justice", "who decides": "justice", "what about banishment": "rogue_exiles", "can they challenge the alpha": "alpha_challenge", "what about neutral territory": "sanctuary", "what about mates": "mating_law", "what about councils": "council_variations"}, "rogues": {"are they dangerous": "rogue_feral", "do they go feral": "rogue_feral", "can they be good": "rogue_wanderers", "why do they leave": "rogue_types", "can they rejoin": "joining_pack", "can they have mates": "rogue_pack_bond", "what happens to their bond": "rogue_pack_bond", "what about real wolves": "rogue_dispersal", "what about exile": "rogue_exiles"}, "transformation": {"what about marking": "mark", "at what age": "first_wolf", "how old are they": "first_wolf", "when do they get their wolf": "first_wolf", "what about the full moon": "fullmoon", "what about silver": "silver", "can they talk to their wolf": "wolf_talk", "can they disagree": "inner_wolf", "what about their clothes": "forms", "what about healing": "shift_limits", "can they control it": "shifting"}, "bonds": {"what happens at eighteen": "first_wolf", "how does the wolf know": "mate_recognition", "how do they recognize each other": "mate_recognition", "what about scent": "sensory_recognition", "at what age": "first_wolf", "how is it completed": "bond_completion", "what about marking": "mark", "what does it look like": "mark", "what about their feelings": "bond_feeling", "can they read minds": "bond_feeling", "can they feel each other": "mate_emotions", "what if they cheat": "bond_betrayal", "what if one is human": "human_mate", "what if they are rivals": "cross_pack", "can they refuse": "consent", "what about rejection": "rejection", "what about second chances": "second_chance"}, "rejection": {"why would they do that": "rejection_motives", "what words do they use": "rejection_ritual", "does it have to be in person": "rejection_ritual", "can they do it by letter": "rejection_ritual", "what if only one rejects": "rejection_incomplete", "what if the other refuses": "rejection_incomplete", "does it hurt": "rejection_pain", "what about the wolf": "rejection_wolf", "can the mark fade": "mark_fade", "what about the mark": "mark_fade", "what if both reject": "rejection_final", "can they heal": "rejection_recovery", "can they get another mate": "second_chance", "what about second chances": "second_chance", "what happens afterward": "rejection_arcs"}, "secondchances": {"what if the first one died": "widowed_mate", "what if the first rejected them": "second_paths", "does it feel different": "second_emotions", "is it weaker": "second_emotions", "can they choose someone": "chosen_mate", "what about the pack": "second_politics", "does it erase the first": "second_emotions", "how does it happen": "second_paths"}});
+    // Context-specific ambiguity: distinguish Zeus's detention from Typhon's.
+    var byLast={
+      typhon_apollodorus:{'where was he imprisoned':'typhon_rescue','what happened next':'typhon_rescue'},
+      typhon_rescue:{'what happened next':'typhon_end'},
+      typhon_hesiod:{'what about the other version':'typhon_apollodorus','what is the other version':'typhon_apollodorus'},
+      typhon_end:{'what happened next':'typhon_storms','where was he imprisoned':'typhon_end'},
+      net:{'what happened next':'net_trap'},
+      net_tip:{'what happened next':'net_trap'},
+      net_trap:{'what happened next':'net_humiliation'},
+      net_humiliation:{'what happened next':'net_release'},
+      net_release:{'what happened next':'net_after'},
+      twins:{'what happened next':'twins_roles'},
+      twins_roles:{'what happened next':'typhon_nonnus'}
+    };
+    Object.assign(byLast,{"pack_hierarchy": {"what comes next": "beta", "what about the next rank": "beta", "who comes after the alpha": "beta"}, "alpha": {"what about the second in command": "beta", "who comes next": "beta"}, "beta": {"what comes next": "gamma", "who comes next": "gamma"}, "goddess_creation": {"then what does she do": "goddess_powers"}, "mate_bond": {"what happens next": "mate_recognition"}, "mate_recognition": {"what happens next": "bond_completion"}, "sensory_recognition": {"what happens next": "bond_completion"}, "bond_completion": {"what happens next": "bond_feeling"}, "rejection": {"what happens next": "rejection_ritual"}, "rejection_ritual": {"what happens next": "rejection_incomplete"}, "rejection_incomplete": {"what happens next": "rejection_final"}, "rejection_final": {"what happens next": "rejection_recovery"}, "rejection_pain": {"what happens next": "rejection_wolf"}, "rejection_recovery": {"what happens next": "second_chance"}, "second_chance": {"what happens next": "second_paths"}});
+    function options(e){return e.next.slice(0,2).map(function(id){return byId[id].question;});}
+    function makeAnswer(id) {
+      var e=byId[id]; if(!e)return null;
+      last=id; if(seen.indexOf(id)<0)seen.push(id);
+      return {id:id,text:e.answer,buttons:options(e)};
+    }
+    function answer(value){
+      var t=keyify(value); if(!t)return null;
+      if(index[t])return makeAnswer(index[t]);
+      var e=last && byId[last]; if(!e)return null;
+      var group=follows[e.group] || {}, specific=byLast[e.id] || {};
+      if(Object.prototype.hasOwnProperty.call(specific,t))return makeAnswer(specific[t]);
+      if(Object.prototype.hasOwnProperty.call(group,t))return makeAnswer(group[t]);
+      if(/^(?:tell me more|go on|continue|and then|then what|what else|what happened next|what next|more please|more about that|can you elaborate|elaborate)$/.test(t)){
+        var next=e.next.filter(function(id){return seen.indexOf(id)<0;})[0];
+        if(next)return makeAnswer(next);
+        // Avoid endless repetition after all nearby details have been covered.
+        return {id:e.id,text:"We've covered those connected details. Which part of "+labels[e.group]+" would you like to explore further?",buttons:options(e)};
+      }
+      if(/^(?:why|how|who|what about him|what about her|what happened to him|what happened to her|what about them|how so|really|what do you mean)$/.test(t)){
+        return {id:e.id,text:"Which part of "+labels[e.group]+" do you mean? I can explain one detail at a time.",buttons:options(e)};
+      }
+      return null; // Important: do not capture unrelated subjects or guess with broad keywords.
+    }
+    function reset(){last=null;seen=[];}
+    function snapshot(){return {last:last,seen:seen.slice(0,entries.length)};}
+    function restore(saved){
+      reset();
+      if(!saved || !Object.prototype.hasOwnProperty.call(byId,saved.last))return;
+      last=saved.last;
+      seen=Array.isArray(saved.seen)?saved.seen.filter(function(id){return typeof id==='string'&&Object.prototype.hasOwnProperty.call(byId,id);}).slice(0,entries.length):[];
+    }
+    function resume(){if(!last)return null;var e=byId[last];return {text:"We were discussing "+labels[e.group]+". Which part would you like to continue?",buttons:options(e)};}
+    return {answer:answer,reset:reset,snapshot:snapshot,restore:restore,resume:resume,hasQuestion:function(value){return Object.prototype.hasOwnProperty.call(index,keyify(value));}};
+  }
+  root.createAlphaMiloLore=createAlphaMiloLore;
+  root.createAlphaMiloMythology=createAlphaMiloLore;
+  if(typeof module==='object' && module.exports)module.exports=createAlphaMiloLore;
+})(typeof window==='object'?window:globalThis);
+
+/* ===== Alpha Milo widget ===== */
 /*
  * Alpha Milo Personal Assistant - website chat widget
  * Add to books.html just before </body>:
@@ -180,6 +2918,10 @@
   var STATE_KEY = "alphaMiloContextV2";
   function freshContext() { return {book:null, choices:[], genre:null, pending:null, format:null, asked:0, greeted:false}; }
   var ctx = freshContext();
+  // Combined mythology + werewolf lore (Nova, Dec 22). Local lookup only; guards always run first.
+  var lore = null;
+  try { lore = window.createAlphaMiloLore ? window.createAlphaMiloLore() : null; } catch(e) { lore = null; }
+  var mythology = lore; // legacy name used by Nova's test harness
   try {
     var saved = JSON.parse(sessionStorage.getItem(STATE_KEY) || "null");
     if (saved && typeof saved === "object") {
@@ -190,6 +2932,7 @@
       ctx.genre = ["wolf","myth","dragon","western","funny"].indexOf(saved.genre)>=0 ? saved.genre : null;
       ctx.format = ["ebook","print"].indexOf(saved.format)>=0 ? saved.format : null;
       ctx.pending = ["recommend","choose","format","preview","retailer"].indexOf(saved.pending)>=0 ? saved.pending : null;
+      if (lore && saved.mythology) { try { lore.restore(saved.mythology); } catch(e) {} }
     }
   } catch(e) {}
   function storeContext() {
@@ -198,10 +2941,11 @@
       var out=Object.assign({},ctx), topic=social.topic, index=topic && social.last[topic];
       out.social={topic:topic, index:Number.isInteger(index)?index:null, step:social.step,
         active:!!social.scene, history:social.history.slice(0,30)};
+      if (lore) { try { out.mythology = lore.snapshot(); } catch(e) {} }
       sessionStorage.setItem(STATE_KEY,JSON.stringify(out));
     } catch(e) {}
   }
-  function clearContext() { ctx=freshContext(); usedPhrases=Object.create(null); refusedPhrases=Object.create(null); social={topic:null,scene:null,step:0,last:{},history:[]}; try{sessionStorage.removeItem(STATE_KEY);}catch(e){} }
+  function clearContext() { ctx=freshContext(); usedPhrases=Object.create(null); refusedPhrases=Object.create(null); social={topic:null,scene:null,step:0,last:{},history:[]}; if(lore){try{lore.reset();}catch(e){}} try{sessionStorage.removeItem(STATE_KEY);}catch(e){} }
   function normalize(s){return String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"").replace(/[^a-z0-9]+/g," ").trim();}
   function stripAddress(t) {
     // "Milo" as direct address is not an identity question. Keep references inside other phrases.
@@ -479,8 +3223,16 @@
   function answer(raw){
     var t=normalize(raw), b=current(), oldPending=ctx.pending;
     var guarded=policyDecision(raw,t);
-    if(guarded) return guarded;
+    if(guarded){ if(lore){try{lore.reset();}catch(e){}} storeContext(); return guarded; }
     t=stripAddress(t);
+    if(lore && t && !/^(new chat|start over|reset chat)$/.test(t)){
+      var loreReply=null; try{ loreReply=lore.answer(t); }catch(e){ loreReply=null; }
+      if(loreReply && loreReply.text){
+        social.scene=null; ctx.book=null; ctx.choices=[]; ctx.genre=null; ctx.pending=null; ctx.format=null;
+        return response(loreReply.text, loreReply.buttons);
+      }
+      try{ lore.reset(); }catch(e){}
+    }
     if(!t)return response("I’m listening. Go on.",social.scene?["What happened next?"]:current()?bookButtons():[]);
     if(!/^(new chat|start over|reset chat)$/.test(t)){var casual = socialAnswer(t); if(casual)return casual;}
     var matches=titleMatches(t), genre=chooseGenre(t);
