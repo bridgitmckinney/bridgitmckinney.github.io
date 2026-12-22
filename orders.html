@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Bridgit">
+<meta name="theme-color" content="#16212e">
+<title>Check My Order | Bridgit McKinney</title>
+<meta name="description" content="Find your book download, check an order, or get help with a purchase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;0,800;1,400&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261221a">
+<script src="stats.js?v=20261027c"></script>
+<script src="alpha-milo-widget.js?v=20261222f" defer></script>
+<script src="music-player.js?v=20261120c" defer></script></head>
+<body>
+<header class="sky short">
+<nav aria-label="Site"><a href="index.html">Home</a><a href="books.html">Books</a><a href="stores.html">Where to Buy</a><a href="read.html">Read Free</a><a href="month.html">Book of the Month</a><a class="nav-join" href="join.html">Join</a><a href="about.html">About</a><a href="review.html">Reviews</a><a href="contact.html">Contact</a><a class="nav-yt" href="https://www.youtube.com/@bridgitmckinney" target="_blank" rel="noopener">YouTube</a></nav>
+<div class="name"><h1>My Order</h1></div>
+<svg class="ridges" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#6f8496" opacity=".75" d="M0 150 C90 120 150 95 230 110 S380 160 470 120 S620 60 720 95 S880 150 960 115 S1120 80 1200 120 V300 H0Z"/>
+<path fill="#4f6679" d="M0 190 C100 150 180 170 270 150 S420 110 520 150 S680 200 780 160 S940 120 1040 155 S1150 185 1200 165 V300 H0Z"/>
+<path fill="#2c4257" d="M0 225 C120 195 200 215 310 195 S480 170 590 205 S760 240 860 205 S1040 180 1200 215 V300 H0Z"/>
+<path fill="#16212e" d="M0 262 C140 240 260 262 380 246 S600 232 720 256 S960 272 1080 250 S1170 250 1200 258 V300 H0Z"/>
+<path fill="#eef1f2" d="M0 292 C200 280 400 296 600 286 S1000 282 1200 292 V300 H0Z"/>
+</svg>
+</header>
+<main>
+<h2>Check your order</h2>
+<p>Where did you buy your book? Pick the one that matches, and follow the steps.</p>
+
+<h3>1. An ebook bought from me (Payhip)</h3>
+<p><b>Your book is in your email.</b> Right after you pay, Payhip sends a receipt with your download link.</p>
+<ol>
+<li>Search your email for <b>contact@payhip.com</b> or the word <b>Payhip</b>.</li>
+<li>Not there? Check your <b>Spam</b> or <b>Junk</b> folder.</li>
+<li>Open the receipt and tap the <b>download</b> link. Your book is ready.</li>
+</ol>
+<p>Still can't find it, or the link stopped working? Tell me below. I can <b>resend your receipt</b> and reset your download link.</p>
+
+<h3>2. A paperback ordered by email (reader-list members)</h3>
+<p>I send you an email at each step: when your order is placed and when it ships. Want an update? Ask me below.</p>
+
+<h3>3. A book from Amazon, Apple Books or another store</h3>
+<p>That store handles your order. Sign in to your account there and look for <b>Your Orders</b> or <b>Purchases</b>. Ebooks usually appear in that store's reading app.</p>
+
+<h2 id="ask">Ask me about your order</h2>
+<p>Fill this in and tap the button. Your email app will open with everything ready. Just press <b>Send</b>. Please <b>never</b> include card numbers or passwords.</p>
+<form id="order-form" action="#" novalidate>
+<p><label for="o-name">Your name</label><br><input id="o-name" type="text" autocomplete="name" required></p>
+<p><label for="o-email">The email you used to buy</label><br><input id="o-email" type="email" autocomplete="email" required></p>
+<p><label for="o-where">Where you bought it</label><br>
+<select id="o-where"><option>Ebook from Bridgit (Payhip)</option><option>Paperback by email</option><option>Another store</option><option>Not sure</option></select></p>
+<p><label for="o-book">Which book</label><br><input id="o-book" type="text" placeholder="For example: Rook"></p>
+<p><label for="o-what">What do you need?</label><br>
+<select id="o-what"><option>Resend my download link</option><option>My download isn't working</option><option>Where is my paperback?</option><option>Something else</option></select></p>
+<p><label for="o-note">Anything else? (optional)</label><br><textarea id="o-note" rows="4"></textarea></p>
+<p><button class="button" type="submit">Send my question</button></p>
+<p id="o-msg" role="status"></p>
+</form>
+<div id="o-sent" hidden>
+<p><b>If your email app didn't open,</b> copy this and send it to <b>bridgitmckinney@yahoo.com</b>:</p>
+<p><textarea id="o-copy" rows="8" readonly></textarea></p>
+</div>
+<p>I usually answer within a day or two. For anything else, see the <a href="contact.html">Contact page</a>.</p>
+<script>
+document.getElementById("order-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var g=function(id){return document.getElementById(id).value.trim();};
+  var msg=document.getElementById("o-msg");
+  if(!g("o-name")||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g("o-email"))){msg.textContent="Please enter your name and the email you used to buy.";return;}
+  msg.textContent="";
+  var body="Name: "+g("o-name")+"\nEmail used to buy: "+g("o-email")+"\nWhere: "+g("o-where")+"\nBook: "+(g("o-book")||"(not given)")+"\nI need: "+g("o-what")+"\n\n"+g("o-note");
+  var subj="Order help: "+g("o-what");
+  document.getElementById("o-copy").value="Subject: "+subj+"\n\n"+body;
+  document.getElementById("o-sent").hidden=false;
+  location.href="mailto:bridgitmckinney@yahoo.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+});
+</script>
+</main>
+<footer>
+<p>&copy; 2026 Bridgit McKinney. All rights reserved.</p>
+<p><a href="orders.html">Check my order or find my download</a> &middot; Write to me at <a href="mailto:bridgitmckinney@yahoo.com">bridgitmckinney@yahoo.com</a></p>
+<p><a href="https://www.youtube.com/@bridgitmckinney" target="_blank" rel="noopener">Watch on YouTube: youtube.com/@bridgitmckinney</a></p>
+</footer>
+<script data-goatcounter="https://bridgitmckinney.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

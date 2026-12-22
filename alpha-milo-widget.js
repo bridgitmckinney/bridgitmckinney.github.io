@@ -2751,7 +2751,7 @@
 
   var MAX_LEN = 500;
   var APPROVED_HOST = "bridgitmckinney.github.io";
-  var APPROVED_PATHS = ["/", "/index.html", "/books.html", "/stores.html", "/month.html", "/join.html", "/read.html", "/review.html", "/contact.html", "/about.html"];
+  var APPROVED_PATHS = ["/", "/index.html", "/books.html", "/stores.html", "/month.html", "/join.html", "/read.html", "/review.html", "/contact.html", "/about.html", "/orders.html"];
   if (window.__alphaMiloLoaded) return;
   window.__alphaMiloLoaded = true;
   // ---- AI brain (Make + Claude), Dec 22, 2026. Public values only; no secrets live in this file. ----
@@ -3161,6 +3161,7 @@
     social.scene=null; ctx.pending=null;
     var seen=refusedPhrases[kind] || (refusedPhrases[kind]=[]);
     var avail=lines.filter(function(v){return seen.indexOf(v)===-1;});
+    if(!avail.length){ seen.length=0; avail=lines.slice(); }  // every line used: start the rotation again
     var msg=avail.length?avail[Math.floor(Math.random()*avail.length)]:"I can't help with that. Let's stick to the books.";
     if(avail.length)seen.push(msg);
     return {text:msg+(extra?"\n"+extra:""),buttons:SAFE_BUTTONS.slice()};
@@ -3187,8 +3188,10 @@
     // The reader vote for next month's book is not politics.
     if(/\b(?:vote|voting|ballot)\b/.test(t) && /\b(?:book|books|month|next month|reader vote|which one|which title)\b/.test(t) && !/\b(?:president|election|candidate|party|senator|governor|congress)\b/.test(t))
       return refuse("bookvote",["There's no right or wrong way to vote. It all comes down to taste and choice. The voting links are in the monthly email, and your first click counts.", "Pick the one YOU want to read. There's no right or wrong vote, it's all taste and choice."],"");
+    if(/\b(?:my (?:order|download|ebook|book|paperback|purchase)|download link|re ?download|resend|didn t get my|didnt get my|never got my|never received|can t find my|cant find my|lost my (?:book|download|receipt)|where is my|order status|track my|check my order)\b/.test(t) && !/\b(?:refund|refunds|chargeback|charged|double charge)\b/.test(t))
+      return refuse("orderhelp",["Orders aren't my department, but I know where the map is. This page shows how to find your download or check an order, and you can ask Bridgit right there: https://bridgitmckinney.github.io/orders.html", "Lost a download? It happens to the best of us. I lose socks daily. Follow the steps here, and Bridgit can resend it: https://bridgitmckinney.github.io/orders.html"],"");
     if(/\b(?:refund|refunds|chargeback|charged|charges|receipt|receipts|invoice|invoices|billing|payment problem|payment issue|payment failed|order issue|order problem|cancel my order|cancel an order|order status|where is my order|missing order|double charge|credit card charge|purchase history|transaction history)\b/.test(t))
-      return refuse("billing",["Sigh. Please, I'm not in billing. Don't ask that or she might decide I can do that job too. I already have enough to do.", "I handle books, not billing! If the Moon Goddess puts me in charge of receipts as well, I'll need another vacation request.", "Absolutely not. I'm not authorized to look into billing, orders, refunds or payments. I have plenty of paperwork already."],"Check your official order confirmation or receipt, or contact support: "+SUPPORT);
+      return refuse("billing",["Sigh. Please, I'm not in billing. Don't ask that or she might decide I can do that job too. I already have enough to do.", "I handle books, not billing! If the Moon Goddess puts me in charge of receipts as well, I'll need another vacation request.", "Absolutely not. I'm not authorized to look into billing, orders, refunds or payments. I have plenty of paperwork already."],"Your receipt email has everything, and this page shows how to find your download or check an order: https://bridgitmckinney.github.io/orders.html");
     if(privateLiteral(raw) ||
       /\b(?:social security|ssn|passport|driver s? license|drivers license|government id|credit card|debit card|card number|card details|last four digits|last 4 digits|cvv|cvc|bank account|routing number|account number|account records|login credentials|passwords?|authentication code|verification code|one time code|recovery code|api keys?|api token|access token|private key|security question|ip address|device id|activity logs|private messages|private communications|home address|mailing address|phone number|date of birth|birthday|personal data|private data|customer database|subscriber database|payment records|customer records|customer list|purchase records|order history)\b/.test(t) ||
       /\b(?:my name is|i live at|i was born on|my date of birth is|my address is|my phone number is)\b/.test(t) ||
