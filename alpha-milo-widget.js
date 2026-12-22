@@ -2754,11 +2754,28 @@
   var APPROVED_PATHS = ["/", "/index.html", "/books.html", "/stores.html", "/month.html", "/join.html", "/read.html", "/review.html", "/contact.html", "/about.html"];
   if (window.__alphaMiloLoaded) return;
   window.__alphaMiloLoaded = true;
-  function resetSession() {
-    // Remove old locally persisted random identifier; no identifier is needed for Milo.
-    try { localStorage.removeItem("alphaMiloSession"); } catch (e) {}
+  // ---- AI brain (Make + Claude), Dec 22, 2026. Public values only; no secrets live in this file. ----
+  var USE_AI = true;           // set to false to run Milo on the built-in script only
+  var WEBHOOK_URL = "https://hook.us2.make.com/o9sypn6p11vmcdlhbxfgqsin35ltt7wh";
+  var TURNSTILE_SITE_KEY = "0x4AAAAAAFppjoSBmZVsk7Gy";   // Cloudflare SITE key (public by design)
+  var AI_TIMEOUT_MS = 30000;   // after this, the built-in script answers instead
+  var MIN_GAP_MS = 1500, lastSent = 0;
+  var SKEY = "alphaMiloChatId";
+  function newId() {
+    try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); var a = new Uint8Array(16); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
+    catch (e) { return String(Date.now()) + Math.random().toString(36).slice(2); }
   }
-  resetSession();
+  // A random id for this browser tab's chat only (sessionStorage), so the AI remembers the conversation.
+  function getSession() {
+    try { var v = sessionStorage.getItem(SKEY); if (!v) { v = newId(); sessionStorage.setItem(SKEY, v); } return v; }
+    catch (e) { return window.__miloChatId || (window.__miloChatId = newId()); }
+  }
+  function resetSession() {
+    try { localStorage.removeItem("alphaMiloSession"); } catch (e) {}
+    try { sessionStorage.removeItem(SKEY); } catch (e) {}
+    window.__miloChatId = null;
+  }
+  try { localStorage.removeItem("alphaMiloSession"); } catch (e) {}
   function approvedLink(value) {
     try {
       var u = new URL(value);
@@ -3424,23 +3441,87 @@
     return response(dodge,b?bookButtons():["Recommend a book","Tell me about your children","Book of the Month","The music"]);
   }
 
+  // Cloudflare Turnstile bot check: one fresh token per message. Usually invisible.
+  var tsHolder = null, tsWidgetId = null;
+  function loadTurnstile() {
+    return new Promise(function (resolve, reject) {
+      if (window.turnstile) return resolve();
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true; s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error("turnstile-load")); };
+      document.head.appendChild(s);
+    });
+  }
+  function getToken() {
+    return loadTurnstile().then(function () {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; reject(new Error("turnstile-timeout")); } }, 20000);
+        function ok(t) { if (!done) { done = true; clearTimeout(timer); resolve(t); } }
+        function bad() { if (!done) { done = true; clearTimeout(timer); reject(new Error("turnstile-failed")); } }
+        try {
+          if (!tsHolder) {
+            tsHolder = document.createElement("div");
+            tsHolder.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100000";
+            document.body.appendChild(tsHolder);
+          }
+          if (tsWidgetId !== null) { try { turnstile.remove(tsWidgetId); } catch (e) {} tsWidgetId = null; }
+          tsHolder.textContent = "";
+          tsWidgetId = turnstile.render(tsHolder, { sitekey: TURNSTILE_SITE_KEY, appearance: "interaction-only", callback: ok, "error-callback": bad, "expired-callback": bad });
+        } catch (e) { bad(); }
+      });
+    });
+  }
+  // Ask the AI. Resolves with reply text, or null if anything goes wrong (then the script answers).
+  function askAI(text) {
+    if (!USE_AI || !window.fetch || !window.Promise) return Promise.resolve(null);
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, AI_TIMEOUT_MS);
+    var giveUp = new Promise(function (resolve) { setTimeout(function () { resolve(null); }, AI_TIMEOUT_MS + 500); });
+    var attempt = getToken().then(function (token) {
+      return fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },  // simple request: no CORS preflight
+        body: JSON.stringify({ sessionId: getSession(), message: text.slice(0, MAX_LEN), page: location.pathname, ts: Date.now(), turnstileToken: token }),
+        signal: ctl ? ctl.signal : undefined, credentials: "omit", referrerPolicy: "origin"
+      });
+    }).then(function (res) {
+      if (!res.ok) return null;
+      return res.json().then(function (d) {
+        var r = d && typeof d.reply === "string" ? d.reply.trim() : "";
+        return r ? r.slice(0, 2000) : null;
+      }, function () { return null; });
+    }).catch(function () { return null; });
+    return Promise.race([attempt, giveUp]).then(function (r) { clearTimeout(timer); return r; });
+  }
+
   function sendMsg() {
     var text = input.value.trim();
     if (!text || busy) return;
-    busy = true; send.disabled = true;
+    if (Date.now() - lastSent < MIN_GAP_MS) return;
+    busy = true; send.disabled = true; lastSent = Date.now();
     Array.prototype.forEach.call(log.querySelectorAll(".milo-chips"), function(w){w.remove();});
+    var clipped = text.slice(0, MAX_LEN);
     var guarded = policyDecision(text,normalize(text));
-    input.value = ""; add("user", guarded ? "[Private or restricted message omitted]" : text.slice(0,MAX_LEN));
+    input.value = ""; add("user", guarded ? "[Private or restricted message omitted]" : clipped);
     var typing = add("bot", "\u2026");
-    setTimeout(function () {
+    function finish(r, src) {
       typing.remove();
-      var r;
-      try { r = guarded || answer(text.slice(0, MAX_LEN)); } catch (e) { r = {text:MENU,buttons:CHIPS}; }
-      add("bot", r.text);
-      if (r.buttons.length) chips(r.buttons);
+      var el = add("bot", r.text);
+      try { el.setAttribute("data-src", src); } catch (e) {}
+      if (r.buttons && r.buttons.length) chips(r.buttons);
       busy = false; send.disabled = false; input.focus();
-    }, 500 + Math.random() * 400);
+    }
+    function local() { var r; try { r = guarded || answer(clipped); } catch (e) { r = {text:MENU,buttons:CHIPS}; } return r; }
+    // Safety first: private or restricted messages are answered on the page and never sent anywhere.
+    if (guarded || !USE_AI) { setTimeout(function () { finish(local(), "rules"); }, 500 + Math.random() * 400); return; }
+    askAI(clipped).then(function (reply) {
+      if (reply) finish({text: reply, buttons: []}, "ai");
+      else finish(local(), "script");
+    });
   }
+
 
   // Quick buttons under the greeting.
   var CHIPS = ["What are you working on today?", "Tell me about your children", "Tell me a joke", "Recommend a book", "The music"];
